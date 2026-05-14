@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carrito | MundoPata</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="WhatsApp Image 2026-05-14 at 11.13.19 AM.jpeg" alt="Logo MundoPata" class="logo-img">
+                    <h1>Mundo<span>Pata</span></h1>
+                </a>
+            </div>
+            <nav class="user-menu">
+    <div id="user-info" style="display: none; flex-direction: column; align-items: flex-end;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+            <span id="user-welcome" style="font-weight: bold; color: #8e44ad; font-size: 14px;"></span>
+            
+            <a href="#" onclick="logout()" style="color: #ff4d4d; font-size: 11px; text-decoration: underline;">Salir</a>
+        </div>
+    </div>
+
+    <div class="nav-links" style="display: flex; align-items: center; gap: 20px;">
+        <a href="compras.html" id="my-purchases-link" style="display: none;">Mis Compras</a>
+        <a href="#" id="login-link" onclick="openLogin()">Ingresar</a>
+        <a href="carrito.html" class="cart">🛒 <span id="cart-count">0</span></a>
+    </div>
+</nav>
+        </div>
+    </header>
+
+    <main class="container cart-container">
+        <h2 class="section-title">Tu carrito</h2>
+        
+        <div class="cart-layout">
+            <!-- Lista de Productos -->
+            <div class="cart-items">
+                <div class="cart-card">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio</th>
+                                <th>Eliminar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-table-body">
+             <!-- Donde se cargan los productos -->
+                            <tr>
+                                <td class="product-cell">
+                                    <img src="comidapremium.jfif" alt="Producto" class="cart-item-img">
+                                    <span>Alimento Premium 15kg</span>
+                                </td>
+                                <td>1</td>
+                                <td class="item-price">$ 450</td>
+                                <td><button class="btn-remove">🗑️</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Resumen de Compras -->
+            <div class="cart-summary">
+    <h3>Resumen de compra</h3>
+    <div class="summary-row">
+        <span>Productos (<span id="items-count-detail">0</span>)</span>
+        <span id="subtotal-price">$ 0</span>
+    </div>
+    <div class="summary-row">
+        <span>Envío</span>
+        <span class="free-shipping">Gratis</span>
+    </div>
+    <hr>
+    <div class="summary-row total">
+        <span>Total</span>
+        <span>$ 0</span>
+    </div>
+    <!-- Deja solo este botón al final -->
+    <button class="btn-primary full-width" onclick="procederAlPago()">Continuar compra</button>
+</div>
+        </div>
+    </main>
+
+</body>
+
+<script>
+    // --- 1. CARGA INICIAL Y VALIDACIÓN DE SESIÓN ---
+    window.onload = function() {
+        loadCart();         // Carga los productos en la tabla
+        checkUserStatus();  // Verifica quién inició sesión
+    };
+
+    function checkUserStatus() {
+    const savedUser = localStorage.getItem('pataUser');
+    
+    // Obtenemos los elementos
+    const userInfo = document.getElementById('user-info');
+    const welcomeSpan = document.getElementById('user-welcome');
+    const loginLink = document.getElementById('login-link');
+    const purchasesLink = document.getElementById('my-purchases-link');
+    
+    if (savedUser) {
+        // 1. Escribimos el nombre en el span
+        if (welcomeSpan) {
+            welcomeSpan.innerText = "Hola, " + savedUser;
+        }
+        
+        // 2. Mostramos el bloque de info (Saludo + Salir)
+        if (userInfo) userInfo.style.display = "flex";
+        
+        // 3. Mostramos Mis Compras
+        if (purchasesLink) purchasesLink.style.display = "inline";
+        
+        // 4. Ocultamos el botón de Ingresar
+        if (loginLink) loginLink.style.display = "none";
+        
+    } else {
+        // Si no hay usuario, revertimos todo
+        if (userInfo) userInfo.style.display = "none";
+        if (purchasesLink) purchasesLink.style.display = "none";
+        if (loginLink) loginLink.style.display = "inline";
+    }
+}
+
+    function logout() {
+        localStorage.removeItem('pataUser');
+        alert("Has cerrado sesión en MundoPata.");
+        // Al cerrar sesión desde el carrito, redirigimos al inicio
+        window.location.href = "index.html"; 
+    }
+
+    // --- 2. LÓGICA DEL CARRITO ---
+    function loadCart() {
+        const cart = JSON.parse(localStorage.getItem('mundoPataCart')) || [];
+        const tableBody = document.getElementById('cart-table-body');
+        const summaryTotal = document.querySelector('.summary-row.total span:last-child');
+        const subtotalPrice = document.getElementById('subtotal-price');
+        const itemsCountDetail = document.getElementById('items-count-detail');
+        
+        tableBody.innerHTML = "";
+        let total = 0;
+        let totalCantidad = 0;
+
+        if (cart.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">Tu carrito de MundoPata está vacío 🐾</td></tr>';
+        } else {
+            cart.forEach((item, index) => {
+                let subtotalFila = item.price * item.cantidad;
+                total += subtotalFila;
+                totalCantidad += item.cantidad;
+
+                tableBody.innerHTML += `
+                    <tr>
+                        <td class="product-cell">
+                            <span><strong>${item.name}</strong></span>
+                        </td>
+                        <td style="text-align: center;">
+                            ${item.cantidad}
+                        </td>
+                        <td class="item-price">$ ${subtotalFila}</td>
+                        <td>
+                            <button class="btn-remove" onclick="removeItem(${index})">
+                                🗑️ Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Actualización dinámica del resumen
+        if (summaryTotal) summaryTotal.innerText = "$ " + total;
+        if (subtotalPrice) subtotalPrice.innerText = "$ " + total;
+        if (itemsCountDetail) itemsCountDetail.innerText = totalCantidad;
+    }
+
+    function removeItem(index) {
+        let cart = JSON.parse(localStorage.getItem('mundoPataCart')) || [];
+        cart.splice(index, 1);
+        localStorage.setItem('mundoPataCart', JSON.stringify(cart));
+        loadCart();
+        
+        // Si tienes un contador en el header de esta página, se puede actualizar aquí
+        const cartCountHeader = document.getElementById('cart-count');
+        if (cartCountHeader) {
+            const newTotal = cart.reduce((acc, item) => acc + item.cantidad, 0);
+            cartCountHeader.innerText = newTotal;
+        }
+    }
+
+    // --- 3. FINALIZACIÓN DE COMPRA ---
+    function procederAlPago() {
+        const user = localStorage.getItem('pataUser');
+        
+        if (!user) {
+            alert("Debes iniciar sesión en MundoPata para finalizar tu compra.");
+            window.location.href = "index.html"; 
+        } else {
+            alert("¡Gracias por tu compra, " + user + "! Procesando pedido...");
+            // Opcional: Limpiar carrito tras compra exitosa
+            // localStorage.removeItem('mundoPataCart');
+            // location.reload();
+        }
+    }
+</script>
+
+</html>

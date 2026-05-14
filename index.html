@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MundoPata | Tu Marketplace Mascotero</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="WhatsApp Image 2026-05-14 at 11.13.19 AM.jpeg" alt="Logo MundoPata" class="logo-img">
+                    <h1>Mundo<span>Pata</span></h1>
+                </a>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Busca productos, servicios y más para tu mascota...">
+                <button type="submit">🔍</button>
+            </div>
+
+           <nav class="user-menu">
+    <div id="user-info" style="display: none; flex-direction: column; align-items: flex-end;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+            <span id="user-welcome" style="font-weight: bold; color: #8e44ad; font-size: 14px;"></span>
+            
+            <a href="#" onclick="logout()" style="color: #ff4d4d; font-size: 11px; text-decoration: underline;">Salir</a>
+        </div>
+    </div>
+
+    <div class="nav-links" style="display: flex; align-items: center; gap: 20px;">
+        <a href="compras.html" id="my-purchases-link" style="display: none;">Mis Compras</a>
+        <a href="#" id="login-link" onclick="openLogin()">Ingresar</a>
+        <a href="carrito.html" class="cart">🛒 <span id="cart-count">0</span></a>
+    </div>
+</nav>
+        </div>
+    </header>
+
+    <!-- Modal de Inicio de Sesión y Registro -->
+<div id="login-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeLogin()">&times;</span>
+        
+        <!-- Pestañas para cambiar entre Login y Registro -->
+        <div class="tabs">
+            <button onclick="showTab('login')" class="tab-btn active">Ingresar</button>
+            <button onclick="showTab('register')" class="tab-btn">Registrarse</button>
+        </div>
+
+        <!-- Formulario de Login -->
+        <form id="login-form" onsubmit="handleLogin(event)">
+            <h2 style="color: #8e44ad;">Bienvenido</h2>
+            <input type="text" id="username" placeholder="Usuario" required class="login-input">
+            <input type="password" id="password" placeholder="Contraseña" required class="login-input">
+            <button type="submit" class="btn-primary full-width">Iniciar Sesión</button>
+        </form>
+
+        <!-- Formulario de Registro -->
+        <form id="register-form" onsubmit="handleRegister(event)" style="display: none;">
+            <h2 style="color: #00bcd4;">Crea tu cuenta</h2>
+            <input type="text" id="reg-username" placeholder="Crea un usuario" required class="login-input">
+            <input type="email" id="reg-email" placeholder="Correo electrónico" required class="login-input">
+            <input type="password" id="reg-password" placeholder="Crea una contraseña" required class="login-input">
+            <button type="submit" class="btn-primary full-width" style="background-color: #8e44ad;">Registrarme</button>
+        </form>
+    </div>
+</div>
+</div>
+
+    <!-- Banner Principal -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-card">
+                <h2>¡Todo para tu mejor amigo!</h2>
+                <p>Encuentra veterinarios, comida y accesorios en un solo lugar.</p>
+                <button class="btn-primary">Ver Ofertas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Productos -->
+    <main class="container">
+        <h3 class="section-title">Inspirado en lo último que viste</h3>
+        <div class="product-grid">
+            
+            <!-- Producto 1 -->
+            <div class="product-card">
+                <img src="comidapremium.jfif" alt="Alimento para perro">
+                <div class="product-info">
+                    <span class="price">$ 450</span>
+                    <p class="description">Alimento Premium para Perro Adulto 15kg</p>
+                    <button class="btn-add-cart" onclick="addToCart('Alimento Premium', 450)">Agregar al carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="product-card">
+                <img src="camaortopedica.jfif" alt="Cama Ortopédica">
+                <div class="product-info">
+                    <span class="price">$ 1,200</span>
+                    <p class="description">Cama Ortopédica Grande - Color Morado</p>
+                    <button class="btn-add-cart" onclick="addToCart('Cama Ortopédica', 1200)">Agregar al carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="product-card">
+                <img src="juguete cuerda.jfif" alt="Jueguete de Cuerda">
+                <div class="product-info">
+                    <span class="price">$ 150</span>
+                    <p class="description">Juguete Interactivo de Cuerda Resistente</p>
+                    <button class="btn-add-cart" onclick="addToCart('Jueguete de Cuerda', 150)">Agregar al carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="product-card">
+                <img src="rascador.jfif" alt="Rascador para Gatos">
+                <div class="product-info">
+                    <span class="price">$ 890</span>
+                    <p class="shipping">Envío gratis</p>
+                    <p class="description">Rascador para Gatos Multinivel Cyan</p>
+                    <button class="btn-add-cart" onclick="addToCart('Rascador para Gatos', 890)">Agregar al carrito</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+ <script>
+    // --- 1. INICIALIZACIÓN DE DATOS ---
+    // Recuperamos el carrito y la lista de usuarios registrados del navegador
+    let cart = JSON.parse(localStorage.getItem('mundoPataCart')) || [];
+    let usersList = JSON.parse(localStorage.getItem('pataUsersList')) || [];
+
+    window.onload = function() {
+        checkUserStatus();
+        updateCartCount();
+    };
+
+    // --- 2. GESTIÓN DEL MODAL Y PESTAÑAS ---
+    function openLogin() {
+        document.getElementById('login-modal').style.display = 'flex';
+    }
+
+    function closeLogin() {
+        document.getElementById('login-modal').style.display = 'none';
+    }
+
+    function showTab(tab) {
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const btns = document.querySelectorAll('.tab-btn');
+
+        if (tab === 'login') {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            btns[0].classList.add('active');
+            btns[1].classList.remove('active');
+        } else {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            btns[1].classList.add('active');
+            btns[0].classList.remove('active');
+        }
+    }
+
+    // --- 3. LÓGICA DE USUARIOS (REGISTRO Y LOGIN) ---
+
+    // Función para registrar personas y guardarlas
+    function handleRegister(event) {
+        event.preventDefault();
+        
+        const user = document.getElementById('reg-username').value;
+        const email = document.getElementById('reg-email').value;
+        const pass = document.getElementById('reg-password').value;
+
+        // Validar si el usuario ya existe en la lista
+        const exists = usersList.find(u => u.username === user);
+        if (exists) {
+            alert("Este nombre de usuario ya está registrado en MundoPata.");
+            return;
+        }
+
+        // Agregar a la lista y guardar
+        usersList.push({ username: user, email: email, password: pass });
+        localStorage.setItem('pataUsersList', JSON.stringify(usersList));
+
+        alert("¡Registro exitoso! Ahora puedes ingresar con tu cuenta.");
+        showTab('login'); // Cambia automáticamente a la pestaña de ingresar
+    }
+
+    // Función para iniciar sesión validando contra los registros
+    function handleLogin(event) {
+        event.preventDefault();
+        const userIn = document.getElementById('username').value;
+        const passIn = document.getElementById('password').value;
+
+        // Buscar coincidencia exacta de usuario y contraseña
+        const validUser = usersList.find(u => u.username === userIn && u.password === passIn);
+
+        if (validUser) {
+            localStorage.setItem('pataUser', userIn); // Sesión activa del usuario actual
+            checkUserStatus();
+            closeLogin();
+            alert("¡Bienvenido de nuevo, " + userIn + "!");
+        } else {
+            alert("Usuario o contraseña incorrectos. Por favor, regístrate si aún no tienes cuenta.");
+        }
+    }
+
+    function logout() {
+    // 1. Borramos los datos del almacenamiento local
+    localStorage.removeItem('pataUser'); 
+    localStorage.removeItem('mundoPataCart'); 
+    
+    // 2. Limpiamos la tabla visualmente de inmediato
+    const tableBody = document.getElementById('cart-table-body');
+    if (tableBody) {
+        tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">Tu carrito de MundoPata está vacío 🐾</td></tr>';
+    }
+
+    // 3. Reiniciamos los contadores del resumen a cero
+    if (document.getElementById('subtotal-price')) document.getElementById('subtotal-price').innerText = "$ 0";
+    if (document.getElementById('items-count-detail')) document.getElementById('items-count-detail').innerText = "0";
+    const summaryTotal = document.querySelector('.summary-row.total span:last-child');
+    if (summaryTotal) summaryTotal.innerText = "$ 0";
+
+    alert("Sesión cerrada y carrito vaciado.");
+    
+    // 4. Redirigimos al index para que el header se actualice
+    window.location.href = "index.html"; 
+}
+
+    function checkUserStatus() {
+    const savedUser = localStorage.getItem('pataUser');
+    
+    // Obtenemos los elementos
+    const userInfo = document.getElementById('user-info');
+    const welcomeSpan = document.getElementById('user-welcome');
+    const loginLink = document.getElementById('login-link');
+    const purchasesLink = document.getElementById('my-purchases-link');
+    
+    if (savedUser) {
+        // 1. Escribimos el nombre en el span
+        if (welcomeSpan) {
+            welcomeSpan.innerText = "Hola, " + savedUser;
+        }
+        
+        // 2. Mostramos el bloque de info (Saludo + Salir)
+        if (userInfo) userInfo.style.display = "flex";
+        
+        // 3. Mostramos Mis Compras
+        if (purchasesLink) purchasesLink.style.display = "inline";
+        
+        // 4. Ocultamos el botón de Ingresar
+        if (loginLink) loginLink.style.display = "none";
+        
+    } else {
+        // Si no hay usuario, revertimos todo
+        if (userInfo) userInfo.style.display = "none";
+        if (purchasesLink) purchasesLink.style.display = "none";
+        if (loginLink) loginLink.style.display = "inline";
+    }
+}
+
+    // --- 4. LÓGICA DEL CARRITO ---
+    function addToCart(productName, price) {
+        const currentUser = localStorage.getItem('pataUser');
+        
+        // Bloqueo: Solo usuarios registrados y logueados pueden comprar
+        if (!currentUser) {
+            alert("Para comprar en MundoPata debes registrarte e iniciar sesión.");
+            openLogin();
+            return; 
+        }
+
+        let existingProduct = cart.find(item => item.name === productName);
+        
+        if (existingProduct) {
+            existingProduct.cantidad += 1;
+        } else {
+            cart.push({ name: productName, price: price, cantidad: 1 });
+        }
+        
+        localStorage.setItem('mundoPataCart', JSON.stringify(cart));
+        updateCartCount();
+        alert(productName + " agregado al carrito.");
+    }
+
+    function updateCartCount() {
+        const totalItems = cart.reduce((total, item) => total + item.cantidad, 0);
+        const counterElement = document.getElementById('cart-count');
+        if (counterElement) counterElement.innerText = totalItems;
+    }
+</script>
+</body>
+</html>

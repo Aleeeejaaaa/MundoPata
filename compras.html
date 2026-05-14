@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Compras | MundoPata</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header indispensable para que el CSS funcione -->
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="WhatsApp Image 2026-05-14 at 11.13.19 AM.jpeg" alt="Logo MundoPata" class="logo-img">
+                    <h1>Mundo<span>Pata</span></h1>
+                </a>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Busca productos, servicios y más...">
+                <button type="submit">🔍</button>
+            </div>
+
+           <nav class="user-menu">
+    <div id="user-info" style="display: none; flex-direction: column; align-items: flex-end;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+            <span id="user-welcome" style="font-weight: bold; color: #8e44ad; font-size: 14px;"></span>
+            
+            <a href="#" onclick="logout()" style="color: #ff4d4d; font-size: 11px; text-decoration: underline;">Salir</a>
+        </div>
+    </div>
+
+    <div class="nav-links" style="display: flex; align-items: center; gap: 20px;">
+        <a href="compras.html" id="my-purchases-link" style="display: none;">Mis Compras</a>
+        <a href="#" id="login-link" onclick="openLogin()">Ingresar</a>
+        <a href="carrito.html" class="cart">🛒 <span id="cart-count">0</span></a>
+    </div>
+</nav>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container my-purchases">
+        <h2 class="section-title">Mis compras</h2>
+
+        <!-- Tarjeta de Compra 1 -->
+        <div class="purchase-card">
+            <div class="purchase-date">14 de mayo de 2026</div>
+            <div class="purchase-body">
+                <img src="WhatsApp Image 2026-05-14 at 11.13.19 AM.jpeg" alt="Producto" class="item-img">
+                <div class="item-details">
+                    <span class="status delivered">Entregado</span>
+                    <p class="item-name">Consulta Veterinaria General - MundoPata</p>
+                    <p class="item-info">1 unidad</p>
+                </div>
+                <div class="purchase-actions">
+                    <button class="btn-secondary">Ver detalle</button>
+                    <button class="btn-primary">Volver a comprar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta de Compra 2 -->
+        <div class="purchase-card">
+            <div class="purchase-date">10 de mayo de 2026</div>
+            <div class="purchase-body">
+                <div class="item-img" style="background-color: #f0f0f0; display: flex; align-items: center; justify-content: center;">🐾</div>
+                <div class="item-details">
+                    <span class="status transit">En camino</span>
+                    <p class="item-name">Alimento Premium para Perro Adulto 15kg</p>
+                    <p class="item-info">1 unidad</p>
+                </div>
+                <div class="purchase-actions">
+                    <button class="btn-secondary">Rastrear envío</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
