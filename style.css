@@ -464,10 +464,10 @@ img { display: block; max-width: 100%; }
 
 .sort-bar select:focus { border-color: var(--navy); }
 
-/* Product grid */
+/* Product grid — responsive 4 / 3 / 2 / 1 columnas */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(4, 1fr); /* Desktop ≥1024px: 4 columnas */
   gap: 24px;
   padding-bottom: 20px;
 }
@@ -1120,13 +1120,143 @@ hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
 /* ============================================================
    RESPONSIVE
    ============================================================ */
+/* ============================================================
+   NAV SECUNDARIA — estilo Amazon
+   ============================================================ */
+.secondary-nav {
+  background-color: #00203a;   /* azul casi negro, coherente con --navy */
+  width: 100%;
+  position: sticky;
+  top: 75px;                   /* justo debajo del header sticky */
+  z-index: 190;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+.secondary-nav-inner {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  overflow-x: auto;
+  scrollbar-width: none;       /* ocultar scrollbar en Firefox */
+  -ms-overflow-style: none;
+}
+
+.secondary-nav-inner::-webkit-scrollbar { display: none; }
+
+/* Botón "Todo" con hamburguesa */
+.snav-all {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px 10px 0;
+  margin-right: 6px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  transition: border-color var(--transition);
+  text-decoration: none;
+}
+
+.snav-all:hover {
+  border-color: #ffffff;
+  text-decoration: none;
+}
+
+/* Icono hamburguesa SVG inline */
+.snav-hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.snav-hamburger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 1px;
+}
+
+/* Separador vertical */
+.snav-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255,255,255,0.2);
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+
+/* Links de categorías */
+.snav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.snav-links li a {
+  display: block;
+  padding: 10px 12px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: var(--font);
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition: border-color var(--transition), background var(--transition);
+  text-decoration: none;
+}
+
+.snav-links li a:hover {
+  border-color: #ffffff;
+  background: rgba(255,255,255,0.06);
+  text-decoration: none;
+}
+
+/* Badge "Lo nuevo" */
+.snav-badge {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 10px;
+  margin-left: 5px;
+  vertical-align: middle;
+  letter-spacing: 0.3px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 @media (max-width: 1024px) {
+  /* Grid: 3 columnas en tablet */
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+
   .cart-layout { grid-template-columns: 1fr; }
   .footer-content { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
+
+  .secondary-nav { top: 68px; }
 }
 
 @media (max-width: 768px) {
+  /* Grid: 2 columnas en móvil grande */
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
   .header-content { flex-wrap: wrap; gap: 12px; }
   .search-bar { order: 3; flex: 1 1 100%; }
   .logo { order: 1; }
@@ -1142,11 +1272,17 @@ hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
   .purchase-body { flex-direction: column; }
   .purchase-actions { flex-direction: row; width: 100%; }
   .purchase-actions button { flex: 1; }
+
+  /* Nav secundaria: ocultar algunos links en móvil */
+  .snav-links li.snav-hide-mobile { display: none; }
+  .secondary-nav { top: 120px; } /* header más alto al wrappear */
 }
 
 @media (max-width: 480px) {
+  /* Grid: 1 columna en móvil pequeño */
+  .product-grid { grid-template-columns: 1fr; gap: 14px; }
+
   .footer-content { grid-template-columns: 1fr; }
-  .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
   .modal-content { padding: 24px 18px; }
   #toast-container { bottom: 14px; right: 14px; left: 14px; }
   .toast { max-width: 100%; }
