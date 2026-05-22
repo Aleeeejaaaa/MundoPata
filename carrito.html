@@ -8,6 +8,7 @@
 </head>
 <body>
 
+    <!-- ===== HEADER ===== -->
     <header class="main-header">
         <div class="container header-content">
             <div class="logo">
@@ -16,199 +17,214 @@
                     <h1>Mundo<span>Pata</span></h1>
                 </a>
             </div>
-            <nav class="user-menu">
-    <div id="user-info" style="display: none; flex-direction: column; align-items: flex-end;">
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
-            <span id="user-welcome" style="font-weight: bold; color: #8e44ad; font-size: 14px;"></span>
-            
-            <a href="#" onclick="logout()" style="color: #ff4d4d; font-size: 11px; text-decoration: underline;">Salir</a>
-        </div>
-    </div>
 
-    <div class="nav-links" style="display: flex; align-items: center; gap: 20px;">
-        <a href="compras.html" id="my-purchases-link" style="display: none;">Mis Compras</a>
-        <a href="#" id="login-link" onclick="openLogin()">Ingresar</a>
-        <a href="carrito.html" class="cart">🛒 <span id="cart-count">0</span></a>
-    </div>
-</nav>
+            <div class="search-bar">
+                <input type="text" placeholder="Busca productos para tu mascota..." aria-label="Buscar productos">
+                <button type="button" aria-label="Buscar">🔍</button>
+            </div>
+
+            <nav class="user-menu" aria-label="Menú de usuario">
+                <div id="user-info" style="display:none; flex-direction:column; align-items:flex-end;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span id="user-welcome" style="font-weight:bold; color:#8e44ad; font-size:14px;"></span>
+                        <a href="#" onclick="logout()" class="logout-link">Salir</a>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="compras.html" id="my-purchases-link" style="display:none;">Mis Compras</a>
+                    <a href="#" id="login-link" onclick="openLogin()">Ingresar</a>
+                    <a href="carrito.html" class="cart" aria-label="Ver carrito">🛒 <span id="cart-count">0</span></a>
+                </div>
+            </nav>
         </div>
     </header>
 
+    <!-- ===== MODAL LOGIN ===== -->
+    <div id="login-modal" class="modal-overlay" style="display:none;" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeLogin()" aria-label="Cerrar">&times;</button>
+            <div class="tabs" role="tablist">
+                <button onclick="showTab('login')"    class="tab-btn active" role="tab">Ingresar</button>
+                <button onclick="showTab('register')" class="tab-btn"        role="tab">Registrarse</button>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <h2 style="color:#8e44ad; margin-bottom:20px;">Bienvenido</h2>
+                <input type="text"     id="username" placeholder="Usuario"    required class="login-input" autocomplete="username">
+                <input type="password" id="password" placeholder="Contraseña" required class="login-input" autocomplete="current-password">
+                <button type="submit" class="btn-primary full-width">Iniciar Sesión</button>
+            </form>
+            <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
+                <h2 style="color:#00bcd4; margin-bottom:20px;">Crea tu cuenta</h2>
+                <input type="text"     id="reg-username" placeholder="Nombre de usuario" required minlength="3" class="login-input" autocomplete="username">
+                <input type="email"    id="reg-email"    placeholder="Correo electrónico" required class="login-input" autocomplete="email">
+                <input type="password" id="reg-password" placeholder="Contraseña (mín. 6 caracteres)" required minlength="6" class="login-input" autocomplete="new-password">
+                <button type="submit" class="btn-primary full-width" style="background-color:#8e44ad;">Registrarme</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== CARRITO ===== -->
     <main class="container cart-container">
         <h2 class="section-title">Tu carrito</h2>
-        
-        <div class="cart-layout">
-            <!-- Lista de Productos -->
+
+        <div class="cart-layout" id="cart-layout">
+            <!-- Lista de productos -->
             <div class="cart-items">
                 <div class="cart-card">
                     <table class="cart-table">
                         <thead>
                             <tr>
                                 <th>Producto</th>
-                                <th>Cantidad</th>
+                                <th style="text-align:center;">Cantidad</th>
                                 <th>Precio</th>
                                 <th>Eliminar</th>
                             </tr>
                         </thead>
                         <tbody id="cart-table-body">
-             <!-- Donde se cargan los productos -->
-                            <tr>
-                                <td class="product-cell">
-                                    <img src="comidapremium.jfif" alt="Producto" class="cart-item-img">
-                                    <span>Alimento Premium 15kg</span>
-                                </td>
-                                <td>1</td>
-                                <td class="item-price">$ 450</td>
-                                <td><button class="btn-remove">🗑️</button></td>
-                            </tr>
+                            <!-- Se carga dinámicamente -->
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- Resumen de Compras -->
-            <div class="cart-summary">
-    <h3>Resumen de compra</h3>
-    <div class="summary-row">
-        <span>Productos (<span id="items-count-detail">0</span>)</span>
-        <span id="subtotal-price">$ 0</span>
-    </div>
-    <div class="summary-row">
-        <span>Envío</span>
-        <span class="free-shipping">Gratis</span>
-    </div>
-    <hr>
-    <div class="summary-row total">
-        <span>Total</span>
-        <span>$ 0</span>
-    </div>
-    <!-- Deja solo este botón al final -->
-    <button class="btn-primary full-width" onclick="procederAlPago()">Continuar compra</button>
-</div>
+            <!-- Resumen -->
+            <div class="cart-summary" id="cart-summary">
+                <h3>Resumen de compra</h3>
+                <div class="summary-row">
+                    <span>Productos (<span id="items-count-detail">0</span>)</span>
+                    <span id="subtotal-price">$ 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Envío</span>
+                    <span class="free-shipping">Gratis</span>
+                </div>
+                <hr>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="total-price">$ 0</span>
+                </div>
+                <button class="btn-primary full-width" onclick="finalizePurchase()">Continuar compra</button>
+            </div>
         </div>
     </main>
 
-</body>
+    <!-- ===== FOOTER ===== -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3>Mundo<span>Pata</span></h3>
+                <p>Tu marketplace mascotero de confianza.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="carrito.html">Carrito</a></li>
+                    <li><a href="compras.html">Mis Compras</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Ayuda</h4>
+                <ul>
+                    <li><a href="#">Preguntas frecuentes</a></li>
+                    <li><a href="#">Política de devoluciones</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MundoPata. Todos los derechos reservados. 🐾</p>
+        </div>
+    </footer>
 
-<script>
-    // --- 1. CARGA INICIAL Y VALIDACIÓN DE SESIÓN ---
-    window.onload = function() {
-        loadCart();         // Carga los productos en la tabla
-        checkUserStatus();  // Verifica quién inició sesión
-    };
+    <script src="app.js"></script>
+    <script>
+        window.onload = function () {
+            checkUserStatus();
+            loadCart();
+        };
 
-    function checkUserStatus() {
-    const savedUser = localStorage.getItem('pataUser');
-    
-    // Obtenemos los elementos
-    const userInfo = document.getElementById('user-info');
-    const welcomeSpan = document.getElementById('user-welcome');
-    const loginLink = document.getElementById('login-link');
-    const purchasesLink = document.getElementById('my-purchases-link');
-    
-    if (savedUser) {
-        // 1. Escribimos el nombre en el span
-        if (welcomeSpan) {
-            welcomeSpan.innerText = "Hola, " + savedUser;
-        }
-        
-        // 2. Mostramos el bloque de info (Saludo + Salir)
-        if (userInfo) userInfo.style.display = "flex";
-        
-        // 3. Mostramos Mis Compras
-        if (purchasesLink) purchasesLink.style.display = "inline";
-        
-        // 4. Ocultamos el botón de Ingresar
-        if (loginLink) loginLink.style.display = "none";
-        
-    } else {
-        // Si no hay usuario, revertimos todo
-        if (userInfo) userInfo.style.display = "none";
-        if (purchasesLink) purchasesLink.style.display = "none";
-        if (loginLink) loginLink.style.display = "inline";
-    }
-}
+        function loadCart() {
+            const cart              = getCart();
+            const tableBody         = document.getElementById('cart-table-body');
+            const totalPriceEl      = document.getElementById('total-price');
+            const subtotalPriceEl   = document.getElementById('subtotal-price');
+            const itemsCountEl      = document.getElementById('items-count-detail');
+            const cartCountHeader   = document.getElementById('cart-count');
 
-    function logout() {
-        localStorage.removeItem('pataUser');
-        alert("Has cerrado sesión en MundoPata.");
-        // Al cerrar sesión desde el carrito, redirigimos al inicio
-        window.location.href = "index.html"; 
-    }
+            tableBody.innerHTML = '';
+            let total         = 0;
+            let totalCantidad = 0;
 
-    // --- 2. LÓGICA DEL CARRITO ---
-    function loadCart() {
-        const cart = JSON.parse(localStorage.getItem('mundoPataCart')) || [];
-        const tableBody = document.getElementById('cart-table-body');
-        const summaryTotal = document.querySelector('.summary-row.total span:last-child');
-        const subtotalPrice = document.getElementById('subtotal-price');
-        const itemsCountDetail = document.getElementById('items-count-detail');
-        
-        tableBody.innerHTML = "";
-        let total = 0;
-        let totalCantidad = 0;
-
-        if (cart.length === 0) {
-            tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">Tu carrito de MundoPata está vacío 🐾</td></tr>';
-        } else {
-            cart.forEach((item, index) => {
-                let subtotalFila = item.price * item.cantidad;
-                total += subtotalFila;
-                totalCantidad += item.cantidad;
-
-                tableBody.innerHTML += `
+            if (cart.length === 0) {
+                tableBody.innerHTML = `
                     <tr>
-                        <td class="product-cell">
-                            <span><strong>${item.name}</strong></span>
+                        <td colspan="4" class="empty-cart">
+                            <span>🐾</span>
+                            <p>Tu carrito está vacío</p>
+                            <a href="index.html" class="btn-primary" style="display:inline-block; margin-top:10px; text-decoration:none;">Ver productos</a>
                         </td>
-                        <td style="text-align: center;">
-                            ${item.cantidad}
-                        </td>
-                        <td class="item-price">$ ${subtotalFila}</td>
-                        <td>
-                            <button class="btn-remove" onclick="removeItem(${index})">
-                                🗑️ Eliminar
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            });
+                    </tr>`;
+                // Ocultar resumen si está vacío
+                document.getElementById('cart-summary').style.opacity = '0.5';
+                document.getElementById('cart-summary').style.pointerEvents = 'none';
+            } else {
+                document.getElementById('cart-summary').style.opacity = '';
+                document.getElementById('cart-summary').style.pointerEvents = '';
+
+                cart.forEach((item, index) => {
+                    const subtotalFila = item.price * item.cantidad;
+                    total         += subtotalFila;
+                    totalCantidad += item.cantidad;
+
+                    tableBody.innerHTML += `
+                        <tr>
+                            <td class="product-cell">
+                                <span><strong>${item.name}</strong></span>
+                            </td>
+                            <td style="text-align:center;">
+                                <div class="qty-controls">
+                                    <button class="qty-btn" onclick="changeQty(${index}, -1)" aria-label="Reducir cantidad">−</button>
+                                    <span class="qty-value">${item.cantidad}</span>
+                                    <button class="qty-btn" onclick="changeQty(${index}, 1)"  aria-label="Aumentar cantidad">+</button>
+                                </div>
+                            </td>
+                            <td class="item-price">$ ${subtotalFila.toLocaleString('es-AR')}</td>
+                            <td>
+                                <button class="btn-remove" onclick="removeItem(${index})" aria-label="Eliminar ${item.name}">
+                                    🗑️ Eliminar
+                                </button>
+                            </td>
+                        </tr>`;
+                });
+            }
+
+            if (totalPriceEl)    totalPriceEl.innerText    = `$ ${total.toLocaleString('es-AR')}`;
+            if (subtotalPriceEl) subtotalPriceEl.innerText = `$ ${total.toLocaleString('es-AR')}`;
+            if (itemsCountEl)    itemsCountEl.innerText    = totalCantidad;
+            if (cartCountHeader) cartCountHeader.innerText = totalCantidad;
         }
 
-        // Actualización dinámica del resumen
-        if (summaryTotal) summaryTotal.innerText = "$ " + total;
-        if (subtotalPrice) subtotalPrice.innerText = "$ " + total;
-        if (itemsCountDetail) itemsCountDetail.innerText = totalCantidad;
-    }
-
-    function removeItem(index) {
-        let cart = JSON.parse(localStorage.getItem('mundoPataCart')) || [];
-        cart.splice(index, 1);
-        localStorage.setItem('mundoPataCart', JSON.stringify(cart));
-        loadCart();
-        
-        // Si tienes un contador en el header de esta página, se puede actualizar aquí
-        const cartCountHeader = document.getElementById('cart-count');
-        if (cartCountHeader) {
-            const newTotal = cart.reduce((acc, item) => acc + item.cantidad, 0);
-            cartCountHeader.innerText = newTotal;
+        function removeItem(index) {
+            const cart = getCart();
+            const name = cart[index]?.name;
+            cart.splice(index, 1);
+            saveCart(cart);
+            loadCart();
+            if (name) showToast(`${name} eliminado del carrito.`, 'info');
         }
-    }
 
-    // --- 3. FINALIZACIÓN DE COMPRA ---
-    function procederAlPago() {
-        const user = localStorage.getItem('pataUser');
-        
-        if (!user) {
-            alert("Debes iniciar sesión en MundoPata para finalizar tu compra.");
-            window.location.href = "index.html"; 
-        } else {
-            alert("¡Gracias por tu compra, " + user + "! Procesando pedido...");
-            // Opcional: Limpiar carrito tras compra exitosa
-            // localStorage.removeItem('mundoPataCart');
-            // location.reload();
+        function changeQty(index, delta) {
+            const cart = getCart();
+            cart[index].cantidad += delta;
+            if (cart[index].cantidad <= 0) {
+                const name = cart[index].name;
+                cart.splice(index, 1);
+                showToast(`${name} eliminado del carrito.`, 'info');
+            }
+            saveCart(cart);
+            loadCart();
         }
-    }
-</script>
-
+    </script>
+</body>
 </html>
