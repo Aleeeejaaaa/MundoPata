@@ -1196,6 +1196,7 @@
     "titulo_producto": "Turkey Mini Jerky with Blueberries | Premios para Perro | Soft Jerky Treats de Carne Real | Alta ProteÃ­na, Grain Free, Ingredientes Naturales | Superfood Blueberries | Premios Suaves | 80g",
     "precio": "159.00",
     "rating": null,
+    "descuento": 20,
     "url_imagen_alta_res": "https://m.media-amazon.com/images/I/71PMNO0bH7L._AC_UL960_FMwebp_QL65_.jpg",
     "url_producto": null
   },
@@ -1236,6 +1237,7 @@
     "titulo_producto": "T-FOUR Corral para Perro,12 Piezas Valla para Mascotas de Metal con Puerta, Reja para PequeÃ±as y Medianas, TambiÃ©n Puede Ser Una Rejilla de Almacenamiento de Bricolaje y Una Cerca de JardÃ­n.",
     "precio": "386.00",
     "rating": "4.4",
+    "descuento": 40,
     "url_imagen_alta_res": "https://m.media-amazon.com/images/I/81cFjqq0etL._AC_UL960_FMwebp_QL65_.jpg",
     "url_producto": "https://www.amazon.com.mx/Mascotas-Proteger-Peque%C3%B1as-Almacenamiento-Bricolaje/dp/B0DHCRMZ5Y/ref=sr_1_119?__mk_es_MX=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=SY9YBIDMJPI5&dib=eyJ2IjoiMSJ9.-bKrjuHehEXNywcghJew0398FOdFUjOIabHd7VeFt5rzZxllqHoJYLqDpPFyLNi-oWRv9MDsfj589xaFA6SSBnpC8gPwWbHdsc-ufiMDuaJagzaROF6OYE-j1tOfm1em3GNKEKuCAcWx9tR3FO3qGGc1TcwDLeOp7rwRpNMVdbvQLJ6bcQFCBUsYC7nkvQ3ByLgy6qJMD4JDa6Cp55D9_hNwsMEl9lVAEKcb1mYRdDeSR73GIVSfh5m-crMhoMaG1-okQKOw5h2McSC-h0XgbyZiwhQVy5F2druUBNJ25KA.n_4cPkUX-D59Y2VYvPzO_5oKZR7sDoytZZwghXR_bWw&dib_tag=se&keywords=mascotas&qid=1778809326&s=pet-supplies&sprefix=mascotas%2Cpets%2C131&ufe=app_do%3Aamzn1.fos.db4f1a57-87f1-43c5-9a39-0cdca6036b57&xpid=UXlOBSPlVT0by"
   },
@@ -1284,6 +1286,7 @@
     "titulo_producto": "Cepillo para Perros 2 en 1, Peine de Aseo para Mascotas, Removedor de Cabello Perro, Para DepilaciÃ³n, Masaje y Peinado de Mascotas, Para Eliminar Nudos y Enredos para Mascota PequeÃ±a y Medianas - Rosa",
     "precio": "249.00",
     "rating": "4.7",
+    "descuento": 30,
     "url_imagen_alta_res": "https://m.media-amazon.com/images/I/71uxDSNRsYL._AC_UL960_FMwebp_QL65_.jpg",
     "url_producto": "https://www.amazon.com.mx/Mascotas-Removedor-Depilaci%C3%B3n-Eliminar-Medianas/dp/B0BJKBTZ1P/ref=sr_1_125?__mk_es_MX=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=SY9YBIDMJPI5&dib=eyJ2IjoiMSJ9.-bKrjuHehEXNywcghJew0398FOdFUjOIabHd7VeFt5rzZxllqHoJYLqDpPFyLNi-oWRv9MDsfj589xaFA6SSBnpC8gPwWbHdsc-ufiMDuaJagzaROF6OYE-j1tOfm1em3GNKEKuCAcWx9tR3FO3qGGc1TcwDLeOp7rwRpNMVdbvQLJ6bcQFCBUsYC7nkvQ3ByLgy6qJMD4JDa6Cp55D9_hNwsMEl9lVAEKcb1mYRdDeSR73GIVSfh5m-crMhoMaG1-okQKOw5h2McSC-h0XgbyZiwhQVy5F2druUBNJ25KA.n_4cPkUX-D59Y2VYvPzO_5oKZR7sDoytZZwghXR_bWw&dib_tag=se&keywords=mascotas&qid=1778809326&s=pet-supplies&sprefix=mascotas%2Cpets%2C131&ufe=app_do%3Aamzn1.fos.de93fa6a-174c-4df7-be7c-5bc8e9c5a71b&xpid=UXlOBSPlVT0by"
   },
@@ -1318,5 +1321,81 @@
     "rating": null,
     "url_imagen_alta_res": "https://m.media-amazon.com/images/I/71o1LrSFZIL._AC_UL960_FMwebp_QL65_.jpg",
     "url_producto": null
-  }
+  },
+{
+    "id_producto": "serv_vet_01",
+    "titulo_producto": "Veterinaria San Juan Ecatepec - Consulta, Cirugía y Vacunación",
+    "precio": 350.00,
+    "rating": "4.8",
+    "descuento": 15,
+    "url_imagen_alta_res": "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=600&q=80",
+    "url_producto": "https://www.google.com/maps/search/veterinarias+en+ecatepec"
+},
+{
+    "id_producto": "serv_hos_01",
+    "titulo_producto": "Hostal y Guardería Canina 'Amigo Fiel' (Por día/noche en Ecatepec)",
+    "precio": 250.00,
+    "rating": "4.7",
+    "descuento": 15,
+    "url_imagen_alta_res": "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80",
+    "url_producto": "https://www.google.com/maps/search/hotel+canino+en+ecatepec"
+},
+{
+    "id_producto": "serv_pel_01",
+    "titulo_producto": "Estética y Peluquería Canina Móvil Ecatepec - Baño y Corte",
+    "precio": 180.00,
+    "rating": "4.5",
+    "url_imagen_alta_res": "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80",
+    "url_producto": "https://www.google.com/maps/search/estetica+canina+en+ecatepec"
+},
+{
+    "id_producto": "serv_pas_01",
+    "titulo_producto": "Paseadores Certificados de Perros - Zona Ecatepec (Precio por hora)",
+    "precio": 80.00,
+    "rating": "4.9",
+    "url_imagen_alta_res": "https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?auto=format&fit=crop&w=600&q=80",
+    "url_producto": "https://www.google.com/maps/search/paseadores+de+perros+en+ecatepec"
+},
+{
+    "id_producto": "serv_pel_01",
+    "titulo_producto": "Estética y Peluquería Canina 'Mundo de Pelos' Ecatepec - Baño, Corte y Peluqueria",
+    "precio": 220.00,
+    "rating": "4.8",
+    "url_imagen_alta_res": "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80",
+    "url_producto": "https://www.google.com/maps/search/peluqueria+canina+ecatepec"
+},
+{
+    "id_producto": "serv_pel_02",
+    "titulo_producto": "Peluquería Canina Móvil y Spa para Mascotas Vía Morelos - Peluqueria a Domicilio",
+    "precio": 300.00,
+    "rating": "4.6",
+    "descuento": 18,
+    "url_imagen_alta_res": "https://images.unsplash.com/photo-1524510981188-168e6b6cd5a2?auto=format&fit=crop&w=600&q=80",
+    "url_producto": "https://www.google.com/maps/search/estetica+canina+via+morelos"
+},
+{
+    "id_producto": "serv_pel_03",
+    "titulo_producto": "Estética, Baño Medicado y Peluquería Profesional Pets Ecatepec Centro",
+    "precio": 190.00,
+    "rating": "4.9",
+    "url_imagen_alta_res": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=600&q=80",
+    "url_producto": "https://www.google.com/maps/search/estetica+canina+ecatepec+centro"
+},
+{
+    "id_producto": "serv_vet_02",
+    "titulo_producto": "Hospital Veterinario 24 Horas Ecatepec - Especialistas y Hospitalizacion",
+    "precio": 500.00,
+    "rating": "4.7",
+    "url_imagen_alta_res": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80",
+    "url_producto": "https://www.google.com/maps/search/hospital+veterionario+24+horas+ecatepec"
+},
+{
+    "id_producto": "serv_hos_02",
+    "titulo_producto": "Hotel y Pension para Mascotas 'Las Patitas' - Áreas verdes en Ecatepec",
+    "precio": 280.00,
+    "rating": "4.5",
+    "descuento": 25,
+    "url_imagen_alta_res": "https://images.unsplash.com/photo-1605001011156-cbf0b0f67a51?auto=format&fit=crop&w=600&q=80",
+    "url_producto": "https://www.google.com/maps/search/pension+mascotas+ecatepec"
+},
 ];

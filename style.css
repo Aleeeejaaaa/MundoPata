@@ -467,20 +467,20 @@ img { display: block; max-width: 100%; }
 /* Product grid — responsive 4 / 3 / 2 / 1 columnas */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* Desktop ≥1024px: 4 columnas */
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   padding-bottom: 20px;
 }
 
 /* ============================================================
-   PRODUCT CARD  — corazón del rediseño Petco
+   PRODUCT CARD 
    ============================================================ */
 .product-card {
   background: var(--white);
-  border-radius: var(--radius-lg);          /* 24px — esquinas muy suaves */
+  border-radius: var(--radius-lg);
   overflow: hidden;
   border: none;
-  box-shadow: 0 4px 6px rgba(0,48,87,0.08); /* sombra suave, sin borde */
+  box-shadow: 0 4px 6px rgba(0,48,87,0.08);
   transition: transform var(--transition), box-shadow var(--transition);
   display: flex;
   flex-direction: column;
@@ -1022,13 +1022,13 @@ hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
 .login-input:focus { border-color: var(--navy); }
 
 /* ============================================================
-   TOAST NOTIFICATIONS
+   TOAST NOTIFICATIONS (MODIFICADO: LIBRE DE SUPERPOSICIONES)
    ============================================================ */
 #toast-container {
   position: fixed;
-  bottom: 28px;
+  bottom: 100px; /* MODIFICADO: Sube la caja para flotar por encima del botón de soporte */
   right: 28px;
-  z-index: 9999;
+  z-index: 999999; /* MODIFICADO: Capa de prioridad máxima absoluta */
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1118,16 +1118,13 @@ hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
 }
 
 /* ============================================================
-   RESPONSIVE
-   ============================================================ */
-/* ============================================================
-   NAV SECUNDARIA — estilo Amazon
+   NAV SECUNDARIA
    ============================================================ */
 .secondary-nav {
-  background-color: #00203a;   /* azul casi negro, coherente con --navy */
+  background-color: #00203a;
   width: 100%;
   position: sticky;
-  top: 75px;                   /* justo debajo del header sticky */
+  top: 75px;
   z-index: 190;
   box-shadow: 0 2px 6px rgba(0,0,0,0.25);
 }
@@ -1139,13 +1136,12 @@ hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
   max-width: 1280px;
   margin: 0 auto;
   overflow-x: auto;
-  scrollbar-width: none;       /* ocultar scrollbar en Firefox */
+  scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
 .secondary-nav-inner::-webkit-scrollbar { display: none; }
 
-/* Botón "Todo" con hamburguesa */
 .snav-all {
   display: flex;
   align-items: center;
@@ -1170,7 +1166,6 @@ hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
   text-decoration: none;
 }
 
-/* Icono hamburguesa SVG inline */
 .snav-hamburger {
   display: flex;
   flex-direction: column;
@@ -1186,7 +1181,6 @@ hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
   border-radius: 1px;
 }
 
-/* Separador vertical */
 .snav-divider {
   width: 1px;
   height: 24px;
@@ -1195,7 +1189,6 @@ hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
   flex-shrink: 0;
 }
 
-/* Links de categorías */
 .snav-links {
   display: flex;
   align-items: center;
@@ -1225,7 +1218,6 @@ hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
   text-decoration: none;
 }
 
-/* Badge "Lo nuevo" */
 .snav-badge {
   display: inline-block;
   background: var(--teal);
@@ -1243,45 +1235,33 @@ hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
    RESPONSIVE
    ============================================================ */
 @media (max-width: 1024px) {
-  /* Grid: 3 columnas en tablet */
   .product-grid { grid-template-columns: repeat(3, 1fr); }
-
   .cart-layout { grid-template-columns: 1fr; }
   .footer-content { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
-
   .secondary-nav { top: 68px; }
 }
 
 @media (max-width: 768px) {
-  /* Grid: 2 columnas en móvil grande */
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-
   .header-content { flex-wrap: wrap; gap: 12px; }
   .search-bar { order: 3; flex: 1 1 100%; }
   .logo { order: 1; }
   .user-menu { order: 2; margin-left: auto; }
-
   .hero { padding: 44px 0; }
   .hero-card h2 { font-size: 26px; }
-
   .category-bar-inner { gap: 20px; }
   .category-circle { width: 64px; height: 64px; font-size: 26px; }
   .category-label { font-size: 11px; }
-
   .purchase-body { flex-direction: column; }
   .purchase-actions { flex-direction: row; width: 100%; }
   .purchase-actions button { flex: 1; }
-
-  /* Nav secundaria: ocultar algunos links en móvil */
   .snav-links li.snav-hide-mobile { display: none; }
-  .secondary-nav { top: 120px; } /* header más alto al wrappear */
+  .secondary-nav { top: 120px; }
 }
 
 @media (max-width: 480px) {
-  /* Grid: 1 columna en móvil pequeño */
   .product-grid { grid-template-columns: 1fr; gap: 14px; }
-
   .footer-content { grid-template-columns: 1fr; }
   .modal-content { padding: 24px 18px; }
   #toast-container { bottom: 14px; right: 14px; left: 14px; }

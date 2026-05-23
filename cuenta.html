@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Cuenta | MundoPata</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pet-input-editable, .user-input-editable {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #333;
+            font-size: 14px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            width: 100%;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+        .pet-input-editable.editing, .user-input-editable.editing {
+            background: #fff !important;
+            border: 1px solid #00bcd4 !important;
+            box-shadow: 0 0 4px rgba(0, 188, 212, 0.3) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="WhatsApp Image 2026-05-14 at 11.13.19 AM.jpeg" alt="Logo MundoPata" class="logo-img">
+                    <h1>Mundo<span>Pata</span></h1>
+                </a>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Busca productos para tu mascota..." aria-label="Buscar productos">
+                <button type="button" aria-label="Buscar">🔍</button>
+            </div>
+
+            <nav class="user-menu" aria-label="Menú de usuario">
+                <div id="user-info" style="display:none; align-items:center; gap:15px;">
+                    <button onclick="window.location.reload();" style="background: #8e44ad; color: white; border: none; padding: 8px 16px; font-weight: bold; border-radius: 20px; cursor: pointer; font-size: 13px; box-shadow: 0 2px 6px rgba(142,68,173,0.2);">
+                        👤 Mi Cuenta: <span id="user-welcome"></span>
+                    </button>
+                    <a href="index.html#productos" style="color: #00bcd4; font-weight: bold; font-size: 13px; text-decoration: none;">🛒 Seguir comprando</a>
+                    <a href="#" onclick="if(typeof logout === 'function') logout(); else { localStorage.removeItem('currentUser'); window.location.href='index.html'; } return false;" class="logout-link" style="color: #666; font-size: 13px; text-decoration: none;">Salir</a>
+                </div>
+                <div class="nav-links" style="margin-left: 5px;">
+                    <a href="#" id="login-link" onclick="window.location.href='index.html'; return false;">Ingresar</a>
+                    <a href="carrito.html" class="cart" aria-label="Ver carrito">🛒 <span id="cart-count">0</span></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 30px; margin-bottom: 40px; font-family: sans-serif; min-height: 450px;">
+        <h2 class="section-title" style="margin-bottom: 25px; color: #4a148c;">👤 Mi Cuenta de Usuario</h2>
+        
+        <div id="puntos-container" style="margin-bottom: 25px; width: 100%;">
+            <div style="background: linear-gradient(135deg, #8e44ad 0%, #4a148c 100%); color: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(142,68,173,0.25); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                <div>
+                    <h3 style="margin: 0 0 5px 0; font-size: 18px; letter-spacing: 0.5px;">Club MundoPata 🐾</h3>
+                    <p style="margin: 0; font-size: 12px; color: #e1d5eb; line-height: 1.4;">
+                        Regla: Máximo 500 pts por compra. <br>
+                        <span style="color: #00bcd4; font-weight: bold;">💡 Equivalencia: 10,000 pts = $100.00 MXN en monedero digital.</span>
+                    </p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="background: rgba(255,255,255,0.15); padding: 8px 20px; border-radius: 8px; text-align: center; border: 1px solid rgba(255,255,255,0.2); min-width: 130px;">
+                        <span style="display: block; font-size: 10px; text-transform: uppercase; color: #00bcd4; font-weight: bold;">Tu Saldo</span>
+                        <span id="acc-total-points" style="font-size: 24px; font-weight: 800; color: #fff;">0</span>
+                        <span style="font-size: 11px; display: block; color: #e1d5eb;">PataPuntos</span>
+                    </div>
+                    <div style="background: rgba(0, 188, 212, 0.25); padding: 12px 20px; border-radius: 8px; border: 1px solid #00bcd4; text-align: center; min-width: 110px;">
+                        <span style="display: block; font-size: 10px; text-transform: uppercase; color: #fff; font-weight: bold; margin-bottom: 2px;">Equivalente</span>
+                        <span id="acc-cash-value" style="font-size: 16px; font-weight: bold; color: #fff;">$ 0.00 MXN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="panel-content-wrapper" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(48%, 1fr)); gap: 25px; align-items: stretch; width: 100%;">
+            
+            <div style="background: #fff; border: 1px solid #e1d5eb; border-radius: 12px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); position: relative; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <button id="btn-edit-user" onclick="toggleEditUserCard()" style="position: absolute; top: 22px; right: 25px; background: #f1edf7; color: #8e44ad; border: none; padding: 6px 12px; font-size: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: all 0.2s; z-index: 10;">
+                        📝 Editar Datos
+                    </button>
+
+                    <div style="display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #f1edf7; padding-bottom: 15px; margin-bottom: 15px;">
+                        <div style="width: 60px; height: 60px; background: #e8f8f5; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; border: 2px solid #00bcd4; color: #4a148c;">
+                            👤
+                        </div>
+                        <div>
+                            <h3 id="acc-display-fullname" style="margin: 0; color: #4a148c; font-size: 18px;">Cargando...</h3>
+                            <span style="background: #e1d5eb; color: #8e44ad; padding: 2px 8px; font-size: 10px; font-weight: bold; border-radius: 20px; text-transform: uppercase;">Cliente VIP</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div>
+                            <label style="display: block; font-size: 11px; color: #777; font-weight: bold; margin-bottom: 4px; text-transform: uppercase;">Usuario / Alias</label>
+                            <input type="text" id="acc-display-username" readonly class="user-input-editable" style="background: #f9f6fc; font-weight: bold; outline: none;">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 11px; color: #777; font-weight: bold; margin-bottom: 4px; text-transform: uppercase;">Correo de Contacto</label>
+                            <input type="text" id="acc-display-email" readonly class="user-input-editable" style="background: #f9f6fc; outline: none;">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 11px; color: #777; font-weight: bold; margin-bottom: 4px; text-transform: uppercase;">Número Telefónico</label>
+                            <input type="tel" id="acc-display-phone" value="No registrado" readonly class="user-input-editable" style="background: #f9f6fc; outline: none; font-weight: bold;">
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px;">
+                    <label style="display: block; font-size: 11px; color: #777; font-weight: bold; margin-bottom: 4px; text-transform: uppercase;">Región de Operación</label>
+                    <input type="text" value="Ecatepec de Morelos, EdoMex 🇲🇽" readonly style="width: 100%; padding: 8px 12px; border: 1px solid #e1d5eb; border-radius: 6px; background: #f9f6fc; color: #333; outline: none; font-size: 14px;">
+                </div>
+            </div>
+
+            <div style="background: #fff; border: 1px solid #e1d5eb; border-radius: 12px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); position: relative; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <button id="btn-edit-pet" onclick="toggleEditPetCard()" style="position: absolute; top: 22px; right: 25px; background: #f1edf7; color: #8e44ad; border: none; padding: 6px 12px; font-size: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: all 0.2s; z-index: 10;">
+                        📝 Editar Carnet
+                    </button>
+
+                    <h3 style="margin: 0 0 15px 0; color: #4a148c; font-size: 18px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f1edf7; padding-bottom: 10px;">
+                        🐶 Carnet Clínico Digital
+                    </h3>
+                    
+                    <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 15px; background: #fdfefe; padding: 12px; border-radius: 8px; border: 1px solid #e1d5eb; border-left: 4px solid #00bcd4;">
+                        <span style="font-size: 32px;">🐾</span>
+                        <div style="display: flex; flex-direction: column; gap: 4px; width: 100%;">
+                            <div style="font-size: 14px; font-weight: bold; color: #4a148c; display: grid; grid-template-columns: 70px 1fr; align-items: center;">
+                                <span>Nombre:</span> 
+                                <input type="text" id="pet-name-input" class="pet-input-editable" value="Firulais" readonly style="font-weight: normal;">
+                            </div>
+                            <div style="font-size: 13px; font-weight: bold; color: #555; display: grid; grid-template-columns: 70px 1fr; align-items: center;">
+                                <span>Raza:</span> 
+                                <input type="text" id="pet-breed-input" class="pet-input-editable" value="Criollo Mestizo" readonly style="font-weight: normal;">
+                            </div>
+                            <div style="font-size: 13px; font-weight: bold; color: #555; display: grid; grid-template-columns: 70px 1fr; align-items: center;">
+                                <span>Edad:</span> 
+                                <input type="text" id="pet-age-input" class="pet-input-editable" value="3 años y 2 meses" readonly style="font-weight: normal;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 15px; border: 1px solid #f1edf7; padding: 12px; border-radius: 8px; background: #fdfbfe;">
+                        <h4 style="margin: 0 0 10px 0; font-size: 13px; color: #8e44ad; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 4px;">
+                            💉 Registro de Vacunas Aplicadas
+                        </h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12.5px;" id="vaccines-checkbox-grid">
+                            <label style="display: flex; align-items: center; gap: 6px; color: #333;"><input type="checkbox" id="vac-rabia" checked disabled> Rabia 💉</label>
+                            <label style="display: flex; align-items: center; gap: 6px; color: #333;"><input type="checkbox" id="vac-parvovirus" checked disabled> Parvovirus 🔬</label>
+                            <label style="display: flex; align-items: center; gap: 6px; color: #333;"><input type="checkbox" id="vac-triple" checked disabled> Triple Canina 🐾</label>
+                            <label style="display: flex; align-items: center; gap: 6px; color: #333;"><input type="checkbox" id="vac-moquillo" checked disabled> Moquillo 🩺</label>
+                            <label style="display: flex; align-items: center; gap: 6px; color: #333;"><input type="checkbox" id="vac-giardia" disabled> Giardia 🦠</label>
+                            <label style="display: flex; align-items: center; gap: 6px; color: #333;"><input type="checkbox" id="vac-bordetella" disabled> Bordetella 🧪</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div style="background: #fef9e7; padding: 10px 12px; border-radius: 8px; font-size: 13px; border: 1px solid #fdebd0;">
+                        <div style="display: flex; justify-content: space-between; font-weight: bold; color: #b7950b; margin-bottom: 2px;">
+                            <span>🔬 Última Cita Médica:</span>
+                            <span>14/05/2026</span>
+                        </div>
+                        <p style="margin: 0; color: #555; font-size: 12px; line-height: 1.4; font-style: italic;">Estética completa y aplicación de refuerzos en Ecatepec.</p>
+                    </div>
+
+                    <div style="background: #e8f8f5; padding: 10px 12px; border-radius: 8px; font-size: 13px; border: 1px solid #d1f2eb;">
+                        <div style="display: flex; justify-content: space-between; font-weight: bold; color: #117a65; margin-bottom: 2px;">
+                            <span>📅 Próxima Fecha:</span>
+                            <span>28/06/2026</span>
+                        </div>
+                        <p style="margin: 0; color: #444; font-size: 12px; line-height: 1.4; font-style: italic;">Limpieza profunda dental preventiva mediante ultrasonido.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 35px;">
+            <a href="compras.html" class="btn-primary" style="text-decoration: none; display: inline-block; padding: 10px 25px;">🛍️ Ir a Mis Compras</a>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3>Mundo<span>Pata</span></h3>
+                <p>Tu marketplace mascotero de confianza.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="javascript:void(0)" onclick="window.location.href='index.html#servicios'">Servicios</a></li>
+                    <li><a href="carrito.html">Carrito</a></li>
+                    <li><a href="compras.html">Mis Compras</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Sobre Nosotros</h4>
+                <ul>
+                    <li><a href="nosotros.html">❓ ¿Quiénes somos?</a></li>
+                    <li><a href="nosotros.html">🚀 Nuestra Misión</a></li>
+                    <li><a href="nosotros.html">🔮 Nuestra Visión</a></li>
+                    <li><a href="nosotros.html">📞 Canales de Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MundoPata. Todos los derechos reservados. 🐾</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        window.isEditingPet = false;
+        window.isEditingUser = false;
+
+        window.onload = function () {
+            if (typeof checkUserStatus === 'function') checkUserStatus();
+            if (typeof updateCartCount === 'function') updateCartCount();
+            
+            sincronizarSesionCuenta();
+            recuperarDatosMascota();
+            recuperarDatosUsuarioModificados();
+        };
+
+        function toggleEditPetCard() {
+            const btn = document.getElementById('btn-edit-pet');
+            const inputs = [
+                document.getElementById('pet-name-input'),
+                document.getElementById('pet-breed-input'),
+                document.getElementById('pet-age-input')
+            ];
+            const checkboxes = document.querySelectorAll('#vaccines-checkbox-grid input[type="checkbox"]');
+            const activeUser = localStorage.getItem('currentUser');
+
+            if (!activeUser || !btn) return;
+
+            if (!window.isEditingPet) {
+                window.isEditingPet = true;
+                btn.textContent = "💾 Guardar Carnet";
+                btn.style.background = "#00bcd4";
+                btn.style.color = "#fff";
+
+                inputs.forEach(inp => {
+                    if (inp) {
+                        inp.removeAttribute('readonly');
+                        inp.classList.add('editing');
+                    }
+                });
+                checkboxes.forEach(cb => cb.removeAttribute('disabled'));
+            } else {
+                window.isEditingPet = false;
+                btn.textContent = "📝 Editar Carnet";
+                btn.style.background = "#f1edf7";
+                btn.style.color = "#8e44ad";
+
+                inputs.forEach(inp => {
+                    if (inp) {
+                        inp.setAttribute('readonly', 'true');
+                        inp.classList.remove('editing');
+                    }
+                });
+                checkboxes.forEach(cb => cb.setAttribute('disabled', 'true'));
+
+                const petData = {
+                    name: document.getElementById('pet-name-input').value,
+                    breed: document.getElementById('pet-breed-input').value,
+                    age: document.getElementById('pet-age-input').value,
+                    vaccines: {
+                        rabia: document.getElementById('vac-rabia').checked,
+                        parvovirus: document.getElementById('vac-parvovirus').checked,
+                        triple: document.getElementById('vac-triple').checked,
+                        moquillo: document.getElementById('vac-moquillo').checked,
+                        giardia: document.getElementById('vac-giardia').checked,
+                        bordetella: document.getElementById('vac-bordetella').checked
+                    }
+                };
+                localStorage.setItem(`petData_${activeUser}`, JSON.stringify(petData));
+            }
+        }
+
+        function toggleEditUserCard() {
+            const btn = document.getElementById('btn-edit-user');
+            const inputs = [
+                document.getElementById('acc-display-username'),
+                document.getElementById('acc-display-email'),
+                document.getElementById('acc-display-phone')
+            ];
+            const activeUser = localStorage.getItem('currentUser');
+
+            if (!activeUser || !btn) return;
+
+            if (!window.isEditingUser) {
+                window.isEditingUser = true;
+                btn.textContent = "💾 Guardar Datos";
+                btn.style.background = "#00bcd4";
+                btn.style.color = "#fff";
+
+                inputs.forEach(inp => {
+                    if (inp) {
+                        inp.removeAttribute('readonly');
+                        inp.classList.add('editing');
+                    }
+                });
+            } else {
+                window.isEditingUser = false;
+                btn.textContent = "📝 Editar Datos";
+                btn.style.background = "#f1edf7";
+                btn.style.color = "#8e44ad";
+
+                inputs.forEach(inp => {
+                    if (inp) {
+                        inp.setAttribute('readonly', 'true');
+                        inp.classList.remove('editing');
+                    }
+                });
+
+                const userData = {
+                    username: document.getElementById('acc-display-username').value,
+                    email: document.getElementById('acc-display-email').value,
+                    phone: document.getElementById('acc-display-phone').value
+                };
+                localStorage.setItem(`userData_${activeUser}`, JSON.stringify(userData));
+                
+                const lblFullName = document.getElementById('acc-display-fullname');
+                if (lblFullName) lblFullName.textContent = userData.username.charAt(0).toUpperCase() + userData.username.slice(1);
+                alert("👤 ¡Información de contacto actualizada con éxito!");
+            }
+        }
+
+        function recuperarDatosUsuarioModificados() {
+            const activeUser = localStorage.getItem('currentUser');
+            if (!activeUser) return;
+
+            const savedUser = localStorage.getItem(`userData_${activeUser}`);
+            if (savedUser) {
+                const userData = JSON.parse(savedUser);
+                if (document.getElementById('acc-display-username')) document.getElementById('acc-display-username').value = userData.username;
+                if (document.getElementById('acc-display-email')) document.getElementById('acc-display-email').value = userData.email;
+                if (document.getElementById('acc-display-phone')) document.getElementById('acc-display-phone').value = userData.phone;
+                
+                const lblFullName = document.getElementById('acc-display-fullname');
+                if (lblFullName) lblFullName.textContent = userData.username.charAt(0).toUpperCase() + userData.username.slice(1);
+            }
+        }
+
+        function recuperarDatosMascota() {
+            const activeUser = localStorage.getItem('currentUser');
+            if (!activeUser) return;
+
+            const savedPet = localStorage.getItem(`petData_${activeUser}`);
+            if (savedPet) {
+                const petData = JSON.parse(savedPet);
+                if(document.getElementById('pet-name-input')) document.getElementById('pet-name-input').value = petData.name;
+                if(document.getElementById('pet-breed-input')) document.getElementById('pet-breed-input').value = petData.breed;
+                if(document.getElementById('pet-age-input')) document.getElementById('pet-age-input').value = petData.age;
+
+                if(petData.vaccines) {
+                    document.getElementById('vac-rabia').checked = petData.vaccines.rabia;
+                    document.getElementById('vac-parvovirus').checked = petData.vaccines.parvovirus;
+                    document.getElementById('vac-triple').checked = petData.vaccines.triple;
+                    document.getElementById('vac-moquillo').checked = petData.vaccines.moquillo;
+                    document.getElementById('vac-giardia').checked = petData.vaccines.giardia;
+                    document.getElementById('vac-bordetella').checked = petData.vaccines.bordetella;
+                }
+            }
+        }
+
+        function sincronizarSesionCuenta() {
+            const activeUser = localStorage.getItem('currentUser') || (typeof getCurrentUser === 'function' ? getCurrentUser() : null);
+            const container = document.getElementById('panel-content-wrapper');
+            const puntosWrapper = document.getElementById('puntos-container');
+            
+            const loginLink = document.getElementById('login-link');
+            const userInfo  = document.getElementById('user-info');
+            const welcome   = document.getElementById('user-welcome');
+
+            if (!activeUser) {
+                if (loginLink) loginLink.style.display = 'inline-block';
+                if (userInfo) userInfo.style.display = 'none';
+                if (puntosWrapper) puntosWrapper.style.display = 'none';
+                if (container) {
+                    container.removeAttribute('style');
+                    container.innerHTML = `
+                        <div style="text-align:center; padding:60px 20px; background: #fff; border: 1px solid #e1d5eb; border-radius: 12px; max-width: 500px; margin: 0 auto; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                            <span style="font-size:56px;">🔒</span>
+                            <h3 style="color:#4a148c; margin-top:15px; font-weight: bold;">Acceso Restringido</h3>
+                            <p style="color:#666; font-size:14px; margin-bottom: 20px;">Debes iniciar sesión en la tienda principal para poder gestionar tu cuenta y carnet médico.</p>
+                            <a href="index.html" class="btn-primary" style="display:inline-block; text-decoration:none; padding:10px 25px; border-radius: 6px;">Volver al Inicio</a>
+                        </div>`;
+                }
+                return;
+            }
+
+            if (loginLink) loginLink.style.display = 'none';
+            if (welcome) welcome.textContent = activeUser.charAt(0).toUpperCase() + activeUser.slice(1);
+            if (userInfo) userInfo.style.display = 'flex';
+
+            const lblFullName = document.getElementById('acc-display-fullname');
+            const lblUsername = document.getElementById('acc-display-username');
+            const lblEmail    = document.getElementById('acc-display-email');
+            const lblPoints   = document.getElementById('acc-total-points');
+            const lblCash     = document.getElementById('acc-cash-value');
+            const inputPhone  = document.getElementById('acc-display-phone');
+
+            if (lblFullName) lblFullName.textContent = activeUser.charAt(0).toUpperCase() + activeUser.slice(1);
+            if (lblUsername) lblUsername.value = activeUser;
+            if (lblEmail)    lblEmail.value = `${activeUser.toLowerCase()}@gmail.com`;
+            if (inputPhone && !localStorage.getItem(`userData_${activeUser}`)) inputPhone.value = "55-1234-5678";
+
+            let historialCompras = [];
+            const localHistory = localStorage.getItem('purchaseHistory');
+            
+            if (localHistory) {
+                try { historialCompras = JSON.parse(localHistory); } catch(e) { historialCompras = []; }
+            } else if (typeof getPurchaseHistory === 'function') {
+                historialCompras = getPurchaseHistory();
+            }
+
+            const comprasUsuario = historialCompras.filter(p => p.user === activeUser);
+            let totalPuntosAcumulados = 0;
+
+            comprasUsuario.forEach(p => {
+                let puntosPorCompra = Math.floor((Math.abs(Math.sin(p.id) * 1000) % 451) + 50);
+                if (puntosPorCompra > 500) puntosPorCompra = 500;
+                totalPuntosAcumulados += puntosPorCompra;
+            });
+
+            if (comprasUsuario.length === 0) totalPuntosAcumulados = 436; 
+
+            if (lblPoints) lblPoints.textContent = totalPuntosAcumulados.toLocaleString('es-MX');
+            if (lblCash) {
+                const dineroEquivalente = (totalPuntosAcumulados / 100).toLocaleString('es-MX', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                lblCash.textContent = `$ ${dineroEquivalente} MXN`;
+            }
+        }
+    </script>
+</body>
+</html>

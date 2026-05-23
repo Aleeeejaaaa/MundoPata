@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros | MundoPata</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .institucional-main {
+            margin-top: 40px;
+            margin-bottom: 50px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .institucional-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .card-institucional {
+            background: #ffffff;
+            border: 1px solid #e1d5eb;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .card-institucional:hover {
+            transform: translateY(-5px);
+        }
+        .card-institucional h3 {
+            color: #4a148c;
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid rgba(0, 188, 212, 0.2);
+            padding-bottom: 8px;
+        }
+        .card-institucional p {
+            font-size: 14.5px;
+            color: #444;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .contact-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .contact-info-list li {
+            margin-bottom: 12px;
+            font-size: 14.5px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="WhatsApp Image 2026-05-14 at 11.13.19 AM.jpeg" alt="Logo MundoPata" class="logo-img">
+                    <h1>Mundo<span>Pata</span></h1>
+                </a>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Busca productos para tu mascota..." aria-label="Buscar productos">
+                <button type="button" aria-label="Buscar">🔍</button>
+            </div>
+
+            <nav class="user-menu" aria-label="Menú de usuario">
+                <div id="user-info" style="display:none; align-items:center; gap:15px;">
+                    <button onclick="window.location.href='cuenta.html'" style="background: #8e44ad; color: white; border: none; padding: 8px 16px; font-weight: bold; border-radius: 20px; cursor: pointer; font-size: 13px; box-shadow: 0 2px 6px rgba(142,68,173,0.2); transition: background 0.2s;">
+                        👤 Mi Cuenta: <span id="user-welcome"></span>
+                    </button>
+                    <a href="index.html#productos" style="color: #00bcd4; font-weight: bold; font-size: 13px; text-decoration: none;">🛒 Seguir comprando</a>
+                    <a href="#" onclick="if(typeof logout === 'function') logout(); else { localStorage.removeItem('currentUser'); window.location.href='index.html'; } return false;" class="logout-link" style="color: #666; font-size: 13px; text-decoration: none;">Salir</a>
+                </div>
+                <div class="nav-links" style="margin-left: 5px;">
+                    <a href="#" id="login-link" onclick="window.location.href='index.html'; return false;">Ingresar</a>
+                    <a href="carrito.html" class="cart" aria-label="Ver carrito">🛒 <span id="cart-count">0</span></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container institucional-main">
+        <h2 class="section-title" style="margin-bottom: 30px; color: #4a148c; border-bottom: 2px solid #f1edf7; padding-bottom: 10px;">🐾 Conoce más sobre MundoPata</h2>
+        
+        <div class="card-institucional" style="margin-bottom: 30px;">
+            <h3>🐾 ¿Quiénes somos?</h3>
+            <p>Somos una plataforma digital conocida del amor y compromiso con los animales, enfocada en innovar tecnológicamente para ofrecer servicios de calidad a los amantes de las mascotas, conectando profesionales con quienes buscan el bienestar de sus animales.🐾</p>
+        </div>
+
+        <div class="institucional-grid">
+            <div class="card-institucional">
+                <h3>🚀 Nuestra Misión</h3>
+                <p>Ofrecer servicios veterinarios a través de una plataforma que permite reunir y difundir diversos servicios, como atención veterinaria, estética animal, estancia, farmacia y otros productos de manera segura y confiable. La plataforma se orienta a la atención de mascotas de forma remota como a domicilio garantizando su higiene y bienestar a través de profesionales certificados.</p>
+            </div>
+
+            <div class="card-institucional">
+                <h3>🔮 Nuestra Visión</h3>
+                <p>Ser la plataforma líder en el campo veterinario a través de la innovación tecnológica, reconocida por prácticas socialmente responsables, trato ético a las personas y amor a los animales. Con una profunda ética profesional y respeto, comprometida en atender cualquier necesidad veterinaria, ofreciendo un servicio de calidad.</p>
+            </div>
+        </div>
+
+        <div class="card-institucional" style="max-width: 600px; margin: 0 auto;">
+            <h3>📞 Canales de Contacto</h3>
+            <ul class="contact-info-list">
+                <li>📍 <strong>Dirección:</strong> 151 Av. Álvaro Obregón 151</li>
+                <li>✉️ <strong>Correo Electrónico:</strong> <a href="mailto:soporte@mundopata.com" style="color:#8e44ad; text-decoration:none;">soporte@mundopata.com</a></li>
+                <li>🕒 <strong>Horario de atención:</strong> Lunes a Viernes — 9:00 AM a 9:00 PM</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3>Mundo<span>Pata</span></h3>
+                <p>Tu marketplace mascotero de confianza.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="javascript:void(0)" onclick="window.location.href='index.html#servicios'">Servicios</a></li>
+                    <li><a href="carrito.html">Carrito</a></li>
+                    <li><a href="compras.html">Mis Compras</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Sobre Nosotros</h4>
+                <ul>
+                    <li><a href="nosotros.html">❓ ¿Quiénes somos?</a></li>
+                    <li><a href="nosotros.html">🚀 Nuestra Misión</a></li>
+                    <li><a href="nosotros.html">🔮 Nuestra Visión</a></li>
+                    <li><a href="nosotros.html">📞 Canales de Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MundoPata. Todos los derechos reservados. 🐾</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        window.onload = function () {
+            if (typeof checkUserStatus === 'function') checkUserStatus();
+            if (typeof updateCartCount === 'function') updateCartCount();
+            
+            const activeUser = localStorage.getItem('currentUser') || (typeof getCurrentUser === 'function' ? getCurrentUser() : null);
+            if (activeUser) {
+                const loginLink = document.getElementById('login-link');
+                const userInfo  = document.getElementById('user-info');
+                const welcome   = document.getElementById('user-welcome');
+                if (loginLink) loginLink.style.display = 'none';
+                if (welcome) welcome.textContent = activeUser.charAt(0).toUpperCase() + activeUser.slice(1);
+                if (userInfo) userInfo.style.display = 'flex';
+            }
+        };
+    </script>
+</body>
+</html>

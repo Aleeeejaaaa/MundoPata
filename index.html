@@ -8,7 +8,6 @@
 </head>
 <body>
 
-    <!-- ===== HEADER ===== -->
     <header class="main-header">
         <div class="container header-content">
             <div class="logo">
@@ -20,168 +19,109 @@
 
             <div class="search-bar">
                 <input type="text" id="search-input" placeholder="Busca productos para tu mascota..." aria-label="Buscar productos">
-                <button type="button" onclick="filterProducts()" aria-label="Buscar">🔍</button>
+                <button type="button" onclick="applyFilters()" aria-label="Buscar">🔍</button>
             </div>
 
             <nav class="user-menu" aria-label="Menú de usuario">
-                <div id="user-info" style="display:none; flex-direction:column; align-items:flex-end;">
-                    <div style="display:flex; align-items:center; gap:10px;">
-                        <span id="user-welcome" style="font-weight:bold; color:#8e44ad; font-size:14px;"></span>
-                        <a href="#" onclick="logout()" class="logout-link">Salir</a>
-                    </div>
+                <a href="#" id="login-link" onclick="if(typeof openLogin === 'function') openLogin(); return false;">Ingresar</a>
+                
+                <div id="user-info" style="display:none; align-items:center; gap:15px;">
+                    <button onclick="openAccountModal()" style="background: #8e44ad; color: white; border: none; padding: 8px 16px; font-weight: bold; border-radius: 20px; cursor: pointer; font-size: 13px; box-shadow: 0 2px 6px rgba(142,68,173,0.2); transition: background 0.2s;">
+                        👤 Mi Cuenta: <span id="user-welcome"></span>
+                    </button>
+                    <a href="index.html#productos" id="my-purchases-link" style="display:none;">🛒 Seguir comprando</a>
+                    <a href="#" id="header-purchases-link" style="display:none;">Mis Compras</a>
+                    <a href="#" onclick="if(typeof logout === 'function') logout(); return false;" class="logout-link" style="color: #666; font-size: 13px; text-decoration: none;">Salir</a>
                 </div>
-                <div class="nav-links">
-                    <a href="compras.html" id="my-purchases-link" style="display:none;">Mis Compras</a>
-                    <a href="#" id="login-link" onclick="openLogin()">Ingresar</a>
+
+                <div class="nav-links" style="margin-left: 5px;">
                     <a href="carrito.html" class="cart" aria-label="Ver carrito">🛒 <span id="cart-count">0</span></a>
                 </div>
             </nav>
         </div>
     </header>
 
-    <!-- ===== NAV SECUNDARIA (estilo Amazon) ===== -->
     <nav class="secondary-nav" aria-label="Categorías principales">
         <div class="secondary-nav-inner">
-
-            <!-- Botón "Todo" con hamburguesa -->
-            <a class="snav-all" href="#productos"
-               onclick="document.getElementById('search-input').value='';applyFilters && applyFilters()">
+            <a class="snav-all" href="#productos" onclick="document.getElementById('search-input').value='';applyFilters()">
                 <div class="snav-hamburger" aria-hidden="true">
                     <span></span><span></span><span></span>
                 </div>
                 Todo
             </a>
-
             <div class="snav-divider" aria-hidden="true"></div>
-
-            <!-- Links de categorías -->
             <ul class="snav-links" role="list">
-                <li>
-                    <a href="#productos"
-                       onclick="document.getElementById('search-input').value='alimento';applyFilters && applyFilters()">
-                        Alimento
-                    </a>
-                </li>
-                <li>
-                    <a href="#productos"
-                       onclick="document.getElementById('search-input').value='juguete';applyFilters && applyFilters()">
-                        Juguetes
-                    </a>
-                </li>
-                <li>
-                    <a href="#productos"
-                       onclick="document.getElementById('search-input').value='collar';applyFilters && applyFilters()">
-                        Accesorios
-                    </a>
-                </li>
-                <li class="snav-hide-mobile">
-                    <a href="#productos"
-                       onclick="document.getElementById('search-input').value='shampoo';applyFilters && applyFilters()">
-                        Higiene
-                    </a>
-                </li>
-                <li class="snav-hide-mobile">
-                    <a href="#productos"
-                       onclick="document.getElementById('search-input').value='cama';applyFilters && applyFilters()">
-                        Camas
-                    </a>
-                </li>
-                <li class="snav-hide-mobile">
-                    <a href="#productos"
-                       onclick="document.getElementById('search-input').value='premio';applyFilters && applyFilters()">
-                        Premios
-                    </a>
-                </li>
-                <li>
-                    <a href="#productos"
-                       onclick="document.getElementById('search-input').value='';applyFilters && applyFilters()">
-                        Lo nuevo <span class="snav-badge">NEW</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#productos"
-                       onclick="document.getElementById('sort-select').value='price-asc';applyFilters && applyFilters()">
-                        Promociones
-                    </a>
-                </li>
+                <li><a href="javascript:void(0)" onclick="filtrarYDesplazar('alimento')">Alimento</a></li>
+                <li><a href="javascript:void(0)" onclick="filtrarYDesplazar('juguete')">Juguetes</a></li>
+                <li><a href="javascript:void(0)" onclick="filtrarYDesplazar('collar')">Accesorios</a></li>
+                <li class="snav-hide-mobile"><a href="javascript:void(0)" onclick="filtrarYDesplazar('shampoo')">Higiene</a></li>
+                <li class="snav-hide-mobile"><a href="javascript:void(0)" onclick="filtrarYDesplazar('cama')">Camas</a></li>
+                <li class="snav-hide-mobile"><a href="javascript:void(0)" onclick="filtrarYDesplazar('premio')">Premios</a></li>
+                <li><a href="javascript:void(0)" onclick="filtrarYDesplazar('Ecatepec')">Servicios <span class="snav-badge" style="background-color: #00bcd4;">HOT</span></a></li>
+                <li><a href="#productos" onclick="document.getElementById('search-input').value='';applyFilters()">Lo nuevo <span class="snav-badge">NEW</span></a></li>
+                <li><a href="javascript:void(0)" onclick="mostrarSoloPromociones()">Promociones</a></li>
             </ul>
-
         </div>
     </nav>
 
-    <!-- ===== MODAL LOGIN / REGISTRO ===== -->
     <div id="login-modal" class="modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-content">
             <button class="close-btn" onclick="closeLogin()" aria-label="Cerrar">&times;</button>
-
             <div class="tabs" role="tablist">
-                <button onclick="showTab('login')"    class="tab-btn active" role="tab" aria-selected="true">Ingresar</button>
-                <button onclick="showTab('register')" class="tab-btn"        role="tab" aria-selected="false">Registrarse</button>
+                <button onclick="showTab('login')" class="tab-btn active" role="tab" aria-selected="true">Ingresar</button>
+                <button onclick="showTab('register')" class="tab-btn" role="tab" aria-selected="false">Registrarse</button>
             </div>
-
-            <!-- Login -->
             <form id="login-form" onsubmit="handleLogin(event)">
                 <h2 id="modal-title" style="color:#8e44ad; margin-bottom:20px;">Bienvenido</h2>
-                <input type="text"     id="username" placeholder="Usuario"    required class="login-input" autocomplete="username">
+                <input type="text" id="username" placeholder="Usuario" required class="login-input" autocomplete="username">
                 <input type="password" id="password" placeholder="Contraseña" required class="login-input" autocomplete="current-password">
                 <button type="submit" class="btn-primary full-width">Iniciar Sesión</button>
             </form>
-
-            <!-- Registro -->
             <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
                 <h2 style="color:#00bcd4; margin-bottom:20px;">Crea tu cuenta</h2>
-                <input type="text"     id="reg-username" placeholder="Nombre de usuario (mín. 3 caracteres)" required minlength="3" class="login-input" autocomplete="username">
-                <input type="email"    id="reg-email"    placeholder="Correo electrónico"                    required class="login-input" autocomplete="email">
-                <input type="password" id="reg-password" placeholder="Contraseña (mín. 6 caracteres)"        required minlength="6" class="login-input" autocomplete="new-password">
+                <input type="text" id="reg-username" placeholder="Nombre de usuario" required minlength="3" class="login-input" autocomplete="username">
+                <input type="email" id="reg-email" placeholder="Correo electrónico" required class="login-input" autocomplete="email">
+                <input type="password" id="reg-password" placeholder="Contraseña" required minlength="6" class="login-input" autocomplete="new-password">
                 <button type="submit" class="btn-primary full-width" style="background-color:#8e44ad;">Registrarme</button>
             </form>
         </div>
     </div>
 
-    <!-- ===== HERO BANNER ===== -->
     <section class="hero" aria-label="Banner principal">
         <div class="container">
             <div class="hero-card">
                 <h2>¡Todo para tu mejor amigo!</h2>
                 <p>Encuentra veterinarios, comida y accesorios en un solo lugar.</p>
-                <button class="btn-primary" onclick="document.querySelector('.product-grid').scrollIntoView({behavior:'smooth'})">
-                    Ver Productos
-                </button>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn-primary" onclick="filtrarYDesplazar('')">Ver Productos</button>
+                    <button class="btn-primary" style="background-color: #00bcd4;" onclick="filtrarYDesplazar('Ecatepec')">Ver Servicios</button>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== BARRA DE CATEGORÍAS (estilo Petco) ===== -->
     <section class="category-bar" aria-label="Categorías de productos">
         <div class="category-bar-inner">
-            <a class="category-item" href="#productos" onclick="document.getElementById('search-input').value='alimento';applyFilters()">
-                <div class="category-circle">🥩</div>
-                <span class="category-label">Alimento</span>
-            </a>
-            <a class="category-item" href="#productos" onclick="document.getElementById('search-input').value='premio';applyFilters()">
-                <div class="category-circle">🦴</div>
-                <span class="category-label">Premios</span>
-            </a>
-            <a class="category-item" href="#productos" onclick="document.getElementById('search-input').value='juguete';applyFilters()">
-                <div class="category-circle">🎾</div>
-                <span class="category-label">Juguetes</span>
-            </a>
-            <a class="category-item" href="#productos" onclick="document.getElementById('search-input').value='cama';applyFilters()">
-                <div class="category-circle">🛏️</div>
-                <span class="category-label">Camas</span>
-            </a>
-            <a class="category-item" href="#productos" onclick="document.getElementById('search-input').value='shampoo';applyFilters()">
-                <div class="category-circle">🛁</div>
-                <span class="category-label">Higiene</span>
-            </a>
-            <a class="category-item" href="#productos" onclick="document.getElementById('search-input').value='collar';applyFilters()">
-                <div class="category-circle">🐾</div>
-                <span class="category-label">Accesorios</span>
-            </a>
+            <a class="category-item" href="javascript:void(0)" onclick="filtrarYDesplazar('alimento')"><div class="category-circle">🥩</div><span class="category-label">Alimento</span></a>
+            <a class="category-item" href="javascript:void(0)" onclick="filtrarYDesplazar('premio')"><div class="category-circle">🦴</div><span class="category-label">Premios</span></a>
+            <a class="category-item" href="javascript:void(0)" onclick="filtrarYDesplazar('juguete')"><div class="category-circle">🎾</div><span class="category-label">Juguetes</span></a>
+            <a class="category-item" href="javascript:void(0)" onclick="filtrarYDesplazar('cama')"><div class="category-circle">🛏️</div><span class="category-label">Camas</span></a>
+            <a class="category-item" href="javascript:void(0)" onclick="filtrarYDesplazar('shampoo')"><div class="category-circle">🛁</div><span class="category-label">Higiene</span></a>
+            <a class="category-item" href="javascript:void(0)" onclick="filtrarYDesplazar('collar')"><div class="category-circle">🐾</div><span class="category-label">Accesorios</span></a>
         </div>
     </section>
 
-    <!-- ===== PRODUCTOS ===== -->
+    <section class="category-bar" id="servicios" aria-label="Servicios para mascotas" style="background-color: #f9f6fc; padding: 30px 0; border-top: 1px solid #e1d5eb; border-bottom: 1px solid #e1d5eb;">
+        <h3 class="section-title" style="text-align: center; margin-bottom: 20px; color: #8e44ad;">Nuestros Servicios</h3>
+        <div class="category-bar-inner">
+            <a class="category-item" href="javascript:void(0)" onclick="filtrarYDesplazar('Veterinaria')"><div class="category-circle" style="background-color: #e8f8f5;">🩺</div><span class="category-label" style="color: #4a148c; font-weight: bold;">Veterinaria</span></a>
+            <a class="category-item" href="javascript:void(0)" onclick="filtrarYDesplazar('Hostal')"><div class="category-circle" style="background-color: #fef9e7;">🏨</div><span class="category-label" style="color: #4a148c; font-weight: bold;">Hostal Canino</span></a>
+            <a class="category-item" href="javascript:void(0)" onclick="filtrarYDesplazar('Peluquería')"><div class="category-circle" style="background-color: #f5eef8;">✂️</div><span class="category-label" style="color: #4a148c; font-weight: bold;">Peluquería</span></a>
+            <a class="category-item" href="javascript:void(0)" onclick="filtrarYDesplazar('Paseadores')"><div class="category-circle" style="background-color: #eaf2f8;">🦮</div><span class="category-label" style="color: #4a148c; font-weight: bold;">Paseadores</span></a>
+            <a class="category-item" href="javascript:void(0)" onclick="filtrarYDesplazar('Entrenam')"><div class="category-circle" style="background-color: #fdf2e9;">🎓</div><span class="category-label" style="color: #4a148c; font-weight: bold;">Escuela/Entrenam.</span></a>
+        </div>
+    </section>
+
     <main class="container" id="productos">
         <div class="products-header">
             <h3 class="section-title" id="results-title">Productos destacados</h3>
@@ -196,28 +136,19 @@
             </div>
         </div>
 
-        <!-- Skeleton loader -->
         <div class="product-grid" id="product-grid">
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
-            <div class="skeleton-card"></div>
             <div class="skeleton-card"></div>
             <div class="skeleton-card"></div>
             <div class="skeleton-card"></div>
         </div>
 
-        <!-- Mensaje cuando no hay resultados -->
         <p id="no-results" style="display:none; text-align:center; padding:40px; color:#999; font-size:16px;">
             😿 No encontramos productos que coincidan con tu búsqueda.
         </p>
 
-        <!-- Paginación -->
         <div class="pagination" id="pagination"></div>
     </main>
 
-    <!-- ===== FOOTER ===== -->
     <footer class="main-footer">
         <div class="container footer-content">
             <div class="footer-brand">
@@ -228,23 +159,104 @@
                 <h4>Navegación</h4>
                 <ul>
                     <li><a href="index.html">Inicio</a></li>
+                    <li><a href="javascript:void(0)" onclick="filtrarYDesplazar('Ecatepec')">Servicios</a></li>
                     <li><a href="carrito.html">Carrito</a></li>
                     <li><a href="compras.html">Mis Compras</a></li>
                 </ul>
             </div>
             <div class="footer-links">
-                <h4>Ayuda</h4>
-                <ul>
-                    <li><a href="#">Preguntas frecuentes</a></li>
-                    <li><a href="#">Política de devoluciones</a></li>
-                    <li><a href="#">Contacto</a></li>
+                <div class="footer-links footer-column-cell">
+                <h4>Sobre Nosotros</h4>
+                <ul class="footer-ul-links">
+                    <li><a href="nosotros.html">❓ ¿Quiénes somos?</a></li>
+                    <li><a href="nosotros.html">🚀 Nuestra Misión</a></li>
+                    <li><a href="nosotros.html">🔮 Nuestra Visión</a></li>
+                    <li><a href="nosotros.html">📞 Canales de Contacto</a></li>
                 </ul>
+            </div>
             </div>
         </div>
         <div class="footer-bottom">
             <p>© 2026 MundoPata. Todos los derechos reservados. 🐾</p>
         </div>
     </footer>
+
+    <div class="help-tab" id="helpTab" onclick="toggleHelpPanel()">❓ Ayuda</div>
+    
+    <div class="help-panel" id="helpPanel">
+        <div class="help-header">
+            <h4>Centro de Soporte 🐾</h4>
+            <button onclick="toggleHelpPanel()" style="background:none; border:none; color:white; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
+        </div>
+        <div class="help-content">
+            <p style="font-size:13px; margin-bottom:15px; color:#666; font-weight: bold;">Preguntas Frecuentes:</p>
+            
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">¿Cómo comprar un producto?</button>
+                <div class="faq-answer">
+                    <p style="padding: 5px 0 10px 0; margin: 0;">Inicia sesión, selecciona los productos o servicios que desees agregar a tu carrito y haz clic en el botón de pagar dentro del carrito de compras.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">¿Cuáles son los métodos de pago?</button>
+                <div class="faq-answer">
+                    <p style="padding: 5px 0 10px 0; margin: 0;">Aceptamos tarjetas de crédito/débito simuladas para fines académicos del proyecto.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">¿Tienen cobertura en Ecatepec?</button>
+                <div class="faq-answer">
+                    <p style="padding: 5px 0 10px 0; margin: 0;">¡Sí! Todos nuestros prestadores de servicios veterinarios, paseadores y hostales están ubicados estratégicamente dentro de Ecatepec de Morelos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .help-tab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #8e44ad;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 2147483646;
+            transition: transform 0.2s, background-color 0.2s;
+            font-family: sans-serif;
+        }
+        .help-tab:hover {
+            background-color: #732d91;
+            transform: scale(1.05);
+        }
+        .help-panel {
+            position: fixed;
+            bottom: 85px;
+            right: -360px;
+            width: 320px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+            z-index: 2147483647;
+            overflow: hidden;
+            transition: right 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            font-family: sans-serif;
+            border: 1px solid #e1d5eb;
+        }
+        .help-panel.open { right: 20px; }
+        .help-header { background-color: #8e44ad; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .help-header h4 { margin: 0; font-size: 16px; font-weight: bold; }
+        .help-content { padding: 15px; max-height: 380px; overflow-y: auto; }
+        .faq-item { border-bottom: 1px solid #f1edf7; margin-bottom: 5px; }
+        .faq-question { width: 100%; text-align: left; background: none; border: none; padding: 12px 0; font-weight: bold; color: #4a148c; cursor: pointer; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; }
+        .faq-question:hover { color: #8e44ad; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.25s ease-out; font-size: 13px; color: #555; line-height: 1.5; }
+    </style>
 
     <script src="app.js"></script>
     <script src="productos.js"></script>
@@ -254,21 +266,62 @@
         let filteredProducts = [];
         let currentPage      = 1;
 
-        // --- CARGA INICIAL ---
         window.onload = function () {
-            checkUserStatus();
-            updateCartCount();
+            if (typeof checkUserStatus === 'function') checkUserStatus();
+            if (typeof updateCartCount === 'function') updateCartCount();
+            inyectarBotonMiCuenta();
             loadProducts();
         };
 
+        // --- INTERCEPCIÓN EN EL HEADER PARA USUARIOS LOGUEADOS (CORREGIDA) ---
+        // --- INTERCEPCIÓN EN EL HEADER PARA USUARIOS LOGUEADOS (CORREGIDA) ---
+        function inyectarBotonMiCuenta() {
+            if (typeof getCurrentUser === 'function') {
+                const user = getCurrentUser();
+                const loginLink = document.getElementById('login-link');
+                const userInfo  = document.getElementById('user-info');
+                const welcome   = document.getElementById('user-welcome');
+                const linkSeguir = document.getElementById('my-purchases-link');
+                const hPurchases = document.getElementById('header-purchases-link');
+
+                if (user && loginLink && userInfo && welcome) {
+                    // Ocultamos el enlace de "Ingresar"
+                    loginLink.style.display = 'none';
+                    
+                    // Formateamos el nombre del usuario logueado
+                    welcome.textContent = user.charAt(0).toUpperCase() + user.slice(1);
+                    
+                    // Mostramos el contenedor con flexbox alineado
+                    userInfo.style.display = 'flex';
+                    userInfo.style.alignItems = 'center';
+                    
+                    // CORRECCIÓN: Forzamos a que el botón "Seguir comprando" permanezca oculto en el Index
+                    if (linkSeguir) {
+                        linkSeguir.style.display = 'none';
+                    }
+                    
+                    // Aseguramos que no se dupliquen otros textos planos
+                    if (hPurchases) {
+                        hPurchases.style.display = 'none';
+                    }
+                }
+            }
+        }
+
+        function openAccountModal() {
+            window.location.href = 'cuenta.html';
+        }
+
         function loadProducts() {
-            // PRODUCTOS_DATA viene de productos.js — funciona sin servidor
-            allProducts      = PRODUCTOS_DATA;
+            if (typeof PRODUCTOS_DATA !== 'undefined') {
+                allProducts = PRODUCTOS_DATA;
+            } else {
+                allProducts = [];
+            }
             filteredProducts = [...allProducts];
             renderPage(1);
         }
 
-        // --- FILTROS Y ORDEN ---
         document.getElementById('search-input').addEventListener('input', applyFilters);
 
         function applyFilters() {
@@ -287,12 +340,71 @@
             renderPage(1);
         }
 
-        // --- RENDER ---
+        function filtrarYDesplazar(categoria) {
+            document.getElementById('search-input').value = categoria;
+            applyFilters();
+            
+            const target = document.getElementById('productos');
+            if (target) {
+                window.scrollTo({ 
+                    top: target.offsetTop - 130, 
+                    behavior: 'smooth' 
+                });
+            }
+        }
+
+        function mostrarSoloPromociones() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('sort-select').value = 'default';
+
+            filteredProducts = allProducts.filter(p => {
+                let porcentajeDetectado = null;
+                const coincidencia = p.titulo_producto.match(/-(\d+)%/);
+
+                if (coincidencia) {
+                    porcentajeDetectado = parseInt(coincidencia[1]);
+                } else if (p.descuento) {
+                    porcentajeDetectado = parseInt(p.descuento);
+                }
+
+                return (porcentajeDetectado && porcentajeDetectado <= 40);
+            });
+
+            renderPage(1);
+
+            const target = document.getElementById('productos');
+            if (target) {
+                window.scrollTo({ 
+                    top: target.offsetTop - 130, 
+                    behavior: 'smooth' 
+                });
+            }
+        }
+
+        function toggleHelpPanel() {
+            const panel = document.getElementById('helpPanel');
+            if (panel) panel.classList.toggle('open');
+        }
+
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            if (answer) {
+                if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                    answer.style.maxHeight = '0px';
+                } else {
+                    document.querySelectorAll('.faq-answer').forEach(ans => ans.style.maxHeight = '0px');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+            }
+        }
+
         function renderPage(page) {
             currentPage = page;
             const grid   = document.getElementById('product-grid');
             const noRes  = document.getElementById('no-results');
             const title  = document.getElementById('results-title');
+
+            if (!grid) return;
 
             if (filteredProducts.length === 0) {
                 grid.innerHTML  = '';
@@ -302,14 +414,16 @@
                 return;
             }
 
-            noRes.style.display = 'none';
+            if (noRes) noRes.style.display = 'none';
 
             const start    = (page - 1) * ITEMS_PER_PAGE;
             const pageData = filteredProducts.slice(start, start + ITEMS_PER_PAGE);
 
-            title.textContent = filteredProducts.length === allProducts.length
-                ? `Productos destacados (${allProducts.length})`
-                : `Resultados: ${filteredProducts.length} producto${filteredProducts.length !== 1 ? 's' : ''}`;
+            if (title) {
+                title.textContent = filteredProducts.length === allProducts.length
+                    ? `Productos destacados (${allProducts.length})`
+                    : `Resultados: ${filteredProducts.length} producto${filteredProducts.length !== 1 ? 's' : ''}`;
+            }
 
             grid.innerHTML = pageData.map(p => {
                 const precio    = parseFloat(p.precio);
@@ -323,19 +437,45 @@
                     : '';
                 const linkTag   = p.url_producto ? 'a' : 'div';
 
-                // Escapar comillas para el onclick
                 const safeTitle = p.titulo_producto.replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
+                let porcentajeDetectado = null;
+                if (p.descuento) {
+                    porcentajeDetectado = parseInt(p.descuento.toString().replace(/\D/g, ''));
+                } else {
+                    const coincidencia = p.titulo_producto.match(/(\d+)%/);
+                    if (coincidencia) porcentajeDetectado = parseInt(coincidencia[1]);
+                }
+
+                let ribbonDescuento = '';
+                if (porcentajeDetectado && porcentajeDetectado <= 40) {
+                    ribbonDescuento = `
+                    <div style="position: absolute; bottom: 12px; left: -5px; z-index: 20;">
+                        <div style="background-color: #00bcd4; padding: 6px 14px; font-weight: bold; border-radius: 0 4px 4px 0; box-shadow: 2px 2px 5px rgba(0,0,0,0.2); position: relative; display: flex; align-items: center; gap: 8px; line-height: 1;">
+                            <span style="font-size: 1.5rem; font-weight: bold; color: #4a148c;">$ ${precioFmt}</span>
+                            <span style="border-left: 2px solid rgba(74, 20, 140, 0.3); height: 18px; display: inline-block;"></span>
+                            <span style="font-size: 12px; background-color: #4a148c; color: #00bcd4; padding: 2px 6px; border-radius: 3px;">${porcentajeDetectado}% OFF</span>
+                            <div style="position: absolute; left: 0; top: 100%; width: 0; height: 0; border-top: 5px solid #8e44ad; border-left: 5px solid transparent; z-index: -1;"></div>
+                        </div>
+                    </div>`;
+                }
+
                 return `
-                <div class="product-card" data-id="${p.id_producto}">
-                    <${linkTag} ${linkAttr} class="product-img-link">
-                        <img src="${p.url_imagen_alta_res}"
-                             alt="${p.titulo_producto.replace(/"/g, '&quot;')}"
-                             loading="lazy"
-                             onerror="this.src='https://placehold.co/300x200?text=Sin+imagen'">
-                    </${linkTag}>
+                <div class="product-card" data-id="${p.id_producto}" style="position: relative; overflow: visible;">
+                    <div style="position: relative; width: 100%;">
+                        <${linkTag} ${linkAttr} class="product-img-link">
+                            <img src="${p.url_imagen_alta_res}"
+                                 alt="${p.titulo_producto.replace(/"/g, '&quot;')}"
+                                 loading="lazy"
+                                 style="border-radius: 8px 8px 0 0;"
+                                 onerror="this.src='https://placehold.co/300x200?text=Sin+imagen'">
+                        </${linkTag}>
+                        ${ribbonDescuento}
+                    </div>
+
                     <div class="product-info">
-                        <span class="price">$ ${precioFmt}</span>
+                        ${!ribbonDescuento ? `<span class="price">$ ${precioFmt}</span>` : '<span class="price" style="visibility: hidden; height: 0; margin: 0; padding: 0;">$0</span>'}
+                        
                         <div class="product-rating" title="Rating: ${p.rating}/5">
                             ${stars}
                             <span class="rating-value">${p.rating}</span>
@@ -349,45 +489,37 @@
             }).join('');
 
             renderPagination(filteredProducts.length);
-            window.scrollTo({ top: document.getElementById('productos').offsetTop - 80, behavior: 'smooth' });
         }
 
+        // Renderizado básico de estrellas
         function renderStars(rating) {
-            const full  = Math.floor(rating);
-            const half  = rating % 1 >= 0.5 ? 1 : 0;
+            const r = isNaN(rating) ? 5 : rating;
+            const full  = Math.floor(r);
+            const half  = r % 1 >= 0.5 ? 1 : 0;
             const empty = 5 - full - half;
             return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
         }
 
         function renderPagination(total) {
             const container = document.getElementById('pagination');
+            if (!container) return;
             const pages     = Math.ceil(total / ITEMS_PER_PAGE);
 
             if (pages <= 1) { container.innerHTML = ''; return; }
 
             let html = '';
+            html += `<button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" onclick="renderPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>&#8249;</button>`;
 
-            // Botón anterior
-            html += `<button class="page-btn ${currentPage === 1 ? 'disabled' : ''}"
-                        onclick="renderPage(${currentPage - 1})"
-                        ${currentPage === 1 ? 'disabled' : ''}>&#8249;</button>`;
-
-            // Números de página (máx 7 visibles)
             const range = getPageRange(currentPage, pages);
             range.forEach(p => {
                 if (p === '...') {
                     html += `<span class="page-ellipsis">…</span>`;
                 } else {
-                    html += `<button class="page-btn ${p === currentPage ? 'active' : ''}"
-                                onclick="renderPage(${p})">${p}</button>`;
+                    html += `<button class="page-btn ${p === currentPage ? 'active' : ''}" onclick="renderPage(${p})">${p}</button>`;
                 }
             });
 
-            // Botón siguiente
-            html += `<button class="page-btn ${currentPage === pages ? 'disabled' : ''}"
-                        onclick="renderPage(${currentPage + 1})"
-                        ${currentPage === pages ? 'disabled' : ''}>&#8250;</button>`;
-
+            html += `<button class="page-btn ${currentPage === pages ? 'disabled' : ''}" onclick="renderPage(${currentPage + 1})" ${currentPage === pages ? 'disabled' : ''}>&#8250;</button>`;
             container.innerHTML = html;
         }
 
